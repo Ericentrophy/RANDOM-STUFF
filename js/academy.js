@@ -1,7 +1,8 @@
 /* Academy track for the Code Typer: open-access syllabus, explorer, intel banner, Try It panel, symbol stats */
 CL.acad = (() => {
   const $ = CL.$, P = CL.prefs, SYL = CL.syl;
-  const PS = { js: '> node lesson.js', sql: 'mysql> source lesson.sql;', py: '$ python lesson.py', php: '$ php lesson.php', c: '$ gcc lesson.c && ./a.out', cpp: '$ g++ lesson.cpp && ./a.out' };
+  const PS = { js: '> node lesson.js', sql: 'mysql> source lesson.sql;', py: '$ python lesson.py', php: '$ php lesson.php', c: '$ gcc lesson.c && ./a.out', cpp: '$ g++ lesson.cpp && ./a.out',
+    java: '$ javac Main.java && java Main', cs: '$ dotnet run', swift: '$ swift lesson.swift' };
   const DIFF = { B: 'BEGINNER', I: 'INTERMEDIATE', A: 'ADVANCED', P: 'PROJECT', C: 'CHALLENGE', R: 'REFERENCE' };
   const RANKS = [[0, 'RECRUIT'], [100, 'OPERATOR'], [300, 'SPECIALIST'], [700, 'VANGUARD'], [1500, 'ARCHITECT'], [3000, 'MYTHIC']];
   const SYM = new Set('{}();<>$#&*:=[]"%'.split(''));
@@ -9,7 +10,7 @@ CL.acad = (() => {
   const keyOf = (c, p) => c === '>' && p === '-' ? '->' : c === ':' && p === ':' ? '::' : c;
 
   /* flatten language -> section -> topic */
-  const ORDER = Object.keys(SYL), ALL = [], BY = {}, SEC = {};
+  const ORDER = CL.lang.order.filter(l => SYL[l]).concat(Object.keys(SYL).filter(l => !CL.lang.order.includes(l))), ALL = [], BY = {}, SEC = {};
   ORDER.forEach(l => SYL[l].S.forEach(([name, d, items, view], si) => {
     const key = l + '.' + si, sec = SEC[key] = { key, l, name, d, items: [] };
     items.forEach(([title, intel, code, out, v]) => {
@@ -101,7 +102,7 @@ CL.acad = (() => {
       const secs = Object.values(SEC).filter(s => s.l === l);
       if (q && !secs.some(s => s.items.some(o => match(o, q)))) return;
       const h = head('tl-lang', SYL[l].label, ALL.filter(o => o.l === l), l, q || open.has(l));
-      h.firstChild.nextSibling.style.setProperty('--dot', SYL[l].dot);
+      h.firstChild.nextSibling.prepend(CL.lang.logo(l, 16));
       if (!q && !open.has(l)) return;
       secs.forEach(s => {
         const hits = s.items.filter(o => match(o, q));
@@ -125,6 +126,7 @@ CL.acad = (() => {
   function pick(id) {
     const find = $('#acadFind');
     P.alid = id;
+    P.alast = Object.assign({}, P.alast, { [BY[id].l]: id });
     reveal(BY[id]);
     if (innerWidth <= 900) P.atree = false;
     find.value = '';
@@ -148,14 +150,12 @@ CL.acad = (() => {
     [...$('#ideMode').children].forEach(b => b.classList.toggle('on', b.dataset.v === (a ? 'acad' : 'free')));
     $('#btnSnippet').textContent = a ? 'Next lesson >>' : 'Next snippet';
     if (!a) return;
-    const c = cur(), f = $('#acadFile'), dot = CL.el('i');
+    const c = cur(), f = $('#acadFile');
     reveal(c);
     layout();
-    dot.style.background = SYL[c.l].dot;
-    f.textContent = '';
-    f.append(dot, file().name);
+    CL.lang.tag(f, c.l, file().name, 14);
     $('#briefTxt').replaceChildren(...c.intel.split('`').map((s, k) => k % 2 ? CL.el('code', '', s) : s));
-    $('#sbLang').textContent = `${SYL[c.l].label} // ${DIFF[c.d]}`;
+    CL.lang.tag($('#sbLang'), c.l, `${SYL[c.l].label} // ${DIFF[c.d]}`, 14);
     $('#sbLang').title = c.name;
     $('#sbHint').textContent = 'Esc restarts lesson';
     tree();
@@ -170,8 +170,19 @@ CL.acad = (() => {
   function next() {
     const n = ALL[(cur().n + 1) % ALL.length];
     P.alid = n.id;
+    P.alast = Object.assign({}, P.alast, { [n.l]: n.id });
     reveal(n);
     CL.savePrefs();
+  }
+
+  /* language bar: progress per language, and a jump to where the learner left off in it */
+  const langs = () => ORDER.map(l => {
+    const list = ALL.filter(o => o.l === l);
+    return { l, done: count(list), total: list.length, active: l === cur().l };
+  });
+  function jump(l) {
+    const list = ALL.filter(o => o.l === l), t = BY[(P.alast || {})[l]] || list.find(o => !done(o)) || list[0];
+    if (t) pick(t.id);
   }
 
   function finish(w, acc, secs, advance) {
@@ -190,7 +201,9 @@ CL.acad = (() => {
     const btn = CL.el('button', 'primary', 'Next lesson >> (Tab / Enter)'), p = $('#codeDone');
     btn.onclick = advance;
     p.textContent = '';
-    p.append(CL.el('b', '', `${w} WPM`), CL.el('div', '', `${acc}% accuracy · ${secs}s · ${tag}`), btn);
+    const mark = CL.lang.logo(c.l, 48);
+    mark.classList.add('done-logo');
+    p.append(mark, CL.el('b', '', `${w} WPM`), CL.el('div', '', `${acc}% accuracy · ${secs}s · ${tag}`), btn);
     p.hidden = false;
   }
 
@@ -212,5 +225,5 @@ CL.acad = (() => {
     else if (e.key === 'Enter') { const q = find.value.trim().toLowerCase(), hit = ALL.find(o => match(o, q)); if (hit) pick(hit.id); }
   };
 
-  return { on, file, text: () => cur().code, sync, sym, prog, finish, next };
+  return { on, file, text: () => cur().code, sync, sym, prog, finish, next, langs, jump };
 })();

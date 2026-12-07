@@ -73,6 +73,7 @@
           <button class="ide-btn" id="btnIndent"></button>
           <button class="ide-btn" id="btnSnippet">Next snippet</button>
         </div>
+        <div class="langbar" id="langBar" aria-label="Language"></div>
         <div class="ide-main">
           <aside id="acadSide"><div id="acadTotal"></div><input id="acadFind" type="search" placeholder="FILTER // search topics" autocomplete="off" spellcheck="false" aria-label="Filter syllabus"><div id="acadTree"></div></aside>
           <div class="activity" aria-hidden="true">
@@ -97,7 +98,7 @@
         </div>
         <div class="statusbar">
           <span id="sbHint">Esc restarts</span><span class="grow"></span>
-          <span id="sbPos"></span><span>Spaces: 4</span><span>UTF-8</span><span id="sbSym"></span><span id="sbLang"></span><span id="sbLive"></span>
+          <span id="sbPos"></span><span>Spaces: 4</span><span>UTF-8</span><span id="sbErr"></span><span id="sbSym"></span><span id="sbLang"></span><span id="sbLive"></span>
         </div>
       </div>
     </section>
@@ -136,12 +137,15 @@
 <textarea id="trap" aria-label="Typing input" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
 
 <script src="js/core.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/lang.js"></script>
 <script src="js/keyboard.js"></script>
 <script src="js/fx.js"></script>
 <script src="js/typer.js"></script>
 <script src="js/practice.js"></script>
 <script src="js/code.js"></script>
 <script src="js/syllabus.js"></script>
+<script src="js/syllabus2.js"></script>
 <script src="js/academy.js"></script>
 <script src="js/rain.js"></script>
 <script src="js/layout.js"></script>
