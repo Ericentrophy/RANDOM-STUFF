@@ -122,6 +122,7 @@ CL.rain = (() => {
   }
 
   function spawn() {
+    if (!W || !H) return;
     const text = pickText();
     g.font = `500 ${fontSize()}px "JetBrains Mono", monospace`;
     const width = g.measureText(text).width;
@@ -293,6 +294,10 @@ CL.rain = (() => {
       locked = null;
       lastOk = false;
       CL.audio.play('burst');
+      if (!items.length) {
+        spawn();
+        spawnIn = Math.max(0.8, 2.3 - (level - 1) * 0.15);
+      }
       hud();
     }
     publish();

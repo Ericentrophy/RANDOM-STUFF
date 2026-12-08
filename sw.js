@@ -1,5 +1,5 @@
 /* Caretline Typing Lab — Offline-ready Service Worker (Network-first for app updates, instant offline fallback) */
-const SHELL_CACHE = 'caretline-shell-v6';
+const SHELL_CACHE = 'caretline-shell-v7';
 const FONT_CACHE = 'caretline-fonts-v1';
 
 const APP_SHELL = [

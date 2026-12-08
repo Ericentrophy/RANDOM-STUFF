@@ -803,7 +803,7 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
     }
   }
 
-  function pickRandom(scope = 'all', keepLevel = false) {
+  function pickRandom(scope = 'all', keepLevel = false, silent = false) {
     let f = FILES[fileIdx()];
     let lvl = level();
     if (scope === 'all') {
@@ -826,7 +826,7 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
     customText = chosen;
     isRandomRun = true;
     load();
-    CL.toast && CL.toast(`Random // ${f.label} · ${LEVEL_NAMES[lvl]}`);
+    if (!silent) CL.toast && CL.toast(`Random // ${f.label} · ${LEVEL_NAMES[lvl]}`);
   }
 
   function randomize() {
@@ -1094,7 +1094,7 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
     panel.append(
       mark,
       CL.el('b', '', `${finalWpm} WPM`),
-      CL.el('div', '', `${accuracy()}% accuracy · ${seconds}s · ${left} uncorrected · ${isBest ? 'new best' : 'best ' + bests[id]} for ${file.label} ${LEVEL_NAMES[level()]}`),
+      CL.el('div', '', `${accuracy()}% accuracy · ${seconds}s · ${left} uncorrected · ${isBest ? 'new best' : 'best ' + (bests[id] || 0)} for ${file.label} ${LEVEL_NAMES[level()]}`),
       actions
     );
     panel.hidden = false;
@@ -1161,12 +1161,20 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
       $('#btnIndent').onclick = () => { CL.prefs.autoIndent = !CL.prefs.autoIndent; CL.savePrefs(); load(); };
       syncRandUI();
     },
-    enter() { load(); ticker = setInterval(() => { if (started && !done) statusLive(); }, 300); },
-    leave() { clearInterval(ticker); },
+    enter() {
+      clearInterval(ticker);
+      if (!acad() && randMode() !== 'off' && customText === null) pickRandom(randMode(), false, true);
+      else load();
+      ticker = setInterval(() => { if (started && !done && !document.hidden) statusLive(); }, 300);
+    },
+    leave() { clearInterval(ticker); ticker = null; },
     key(k, mod) {
       if (k === 'Escape') return load();
       if (done) { if (k === 'Enter' || (k === 'Tab' && acad())) nextSnippet(); return; }
-      if (acad() && pos >= text.length && k !== 'Backspace') return;
+      if (acad() && pos >= text.length && k !== 'Backspace') {
+        if (status.includes('no')) CL.toast('Uncorrected errors // Backspace to fix');
+        return;
+      }
       if (k === 'Backspace') back(mod.ctrl);
       else if (k === 'Enter') put('\n');
       else if (k === 'Tab') put('\t');
@@ -1177,7 +1185,10 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
       }
       update();
     },
-    resize() { update(); },
+    resize() {
+      if (acad() && CL.acad && CL.acad.layout) CL.acad.layout();
+      update();
+    },
     reload: load,
     randomize,
     highlight,

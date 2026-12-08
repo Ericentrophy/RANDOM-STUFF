@@ -253,5 +253,5 @@ CL.acad = (() => {
     else if (e.key === 'Enter') { const q = find.value.trim().toLowerCase(), hit = ALL.find(o => match(o, q)); if (hit) pick(hit.id); }
   };
 
-  return { on, file, text: () => cur().code, sync, sym, prog, finish, next, random, langs, jump };
+  return { on, file, text: () => cur().code, sync, layout, sym, prog, finish, next, random, langs, jump };
 })();

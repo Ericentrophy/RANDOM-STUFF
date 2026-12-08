@@ -129,9 +129,9 @@
     }
 
     const touch = isTouchLike();
-    if (touch && !isAndroid) {
+    if (touch && vv && Math.abs(innerHeight - vvH) > 40) {
       document.documentElement.style.setProperty('--vvh', vvH + 'px');
-      if (vv && vv.offsetTop > 0) window.scrollTo(0, 0);
+      if (!isAndroid && vv.offsetTop > 0) window.scrollTo(0, 0);
     } else {
       document.documentElement.style.removeProperty('--vvh');
     }
