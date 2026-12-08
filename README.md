@@ -8,7 +8,6 @@ Open `index.html` in a browser. No server, install or backend is needed.
 |---|---|
 | `js/core.js` | storage, per-key statistics, audio, word list |
 | `js/keyboard.js` | on-screen keyboard, finger guides, heatmap |
-| `js/mkeyboard.js` | built-in zero-latency tappable mobile keyboard (QWERTY, numbers, symbols, code strip) |
 | `js/fx.js` | combo counter, heat gauge, tiers, hit-marker |
 | `js/typer.js` | word-stream typing engine and caret |
 | `js/practice.js` | Classic Test (with results chart) and Adaptive Practice |

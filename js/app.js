@@ -57,7 +57,6 @@
     CL.savePrefs();
     CL.kb.setNext(null);
     CL.fx.reset();
-    CL.mkb && CL.mkb.reset();
     CL.resetTouch && CL.resetTouch();
     closeTools();
     CL[mode].enter();
@@ -145,8 +144,7 @@
 
     const mbType = $('#mbType');
     if (mbType) {
-      mbType.textContent = kbdOpen ? 'Hide Sys' : focused ? 'Sys Active' : 'Sys Kbd';
-      mbType.classList.toggle('on', kbdOpen || focused);
+      mbType.textContent = kbdOpen ? 'Hide kbd' : focused ? 'Typing…' : 'Tap to type';
     }
 
     const compact = innerWidth <= 768;
@@ -243,7 +241,7 @@
       down = null;
       if (moved) return;
       if (e.target.closest(NON_TYPING)) return;
-      if (isTouchLike() && $('#app').dataset.mkb !== '1') CL.focusTouch();
+      if (isTouchLike()) CL.focusTouch();
     });
 
     // Mobile quick-action bar: #mbType is a pure native <label for="trap"> for reliable Android & iOS keyboard opening
@@ -274,9 +272,8 @@
     };
     keepFocusBtn($('#mbRestart'), () => { resetTrap(); feed('Escape'); return false; });
     keepFocusBtn($('#mbTab'), () => { feed('Tab'); return false; });
-    keepFocusBtn($('#mbPause'), () => CL.rain.togglePause() === 'playing' && isTouchLike() && $('#app').dataset.mkb !== '1');
-    const mbKb = $('#mbKb');
-    if (mbKb) mbKb.onclick = () => CL.layout.toggleMkb();
+    keepFocusBtn($('#mbPause'), () => CL.rain.togglePause() === 'playing' && isTouchLike());
+    keepFocusBtn($('#mbKb'), () => { CL.layout.toggleKb(); return false; });
   }
 
   function focusState() {
@@ -285,7 +282,6 @@
 
   function init() {
     CL.kb.mount($('#keyboard'));
-    CL.mkb && CL.mkb.mount($('#mKeyboard'));
     labels();
     CL.layout.apply();
     syncViewport();

@@ -262,6 +262,10 @@ body{font:500 15px/1.35 var(--ui);letter-spacing:.02em}
 .ide-tab.on{background:#090A0F;border-top-color:var(--accent)}
 .ide-tab i{border-radius:0}
 .ide-btn{background:var(--panel2)}
+.ide-btn.on{background:var(--cyan);color:var(--bg)}
+#btnRand{color:var(--accent);border-left:2px solid var(--accent)}
+#btnRand:hover{background:var(--accent);color:var(--bg)}
+.done-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .activity svg.on{stroke:var(--accent)}
 .line.cur{background:#10131b}
 .line.cur .ln{color:var(--accent);box-shadow:inset 2px 0 0 var(--accent);text-shadow:0 0 8px var(--accent)}
@@ -513,13 +517,11 @@ body.is-hidden #app::before{animation-play-state:paused}
 #nav{flex:none;order:1}
 #arena{flex:1 1 0;min-height:0;order:2}
 #mobileBar{flex:none;order:3}
-#mKeyboard{flex:none;order:4}
-#board{flex:none;order:5}
+#board{flex:none;order:4}
 
 #app[data-kb="top"] #board{order:2;border-top:0;border-bottom:1px solid var(--line)}
 #app[data-kb="top"] #arena{order:3}
 #app[data-kb="top"] #mobileBar{order:4}
-#app[data-kb="top"] #mKeyboard{order:5}
 #app[data-kb-show="0"] #board,
 #app[data-kbd-open="1"] #board,
 #app[data-sys-kbd="1"] #board{display:none}
@@ -634,108 +636,14 @@ body.is-hidden #app::before{animation-play-state:paused}
   }
 }
 
-/* Built-in mobile touch keyboard (hidden on desktop, active by default on mobile/touch) */
-#mKeyboard{
-  display:none;
-  flex-direction:column;
-  gap:5px;
-  padding:5px 0 4px;
-  background:var(--bg);
-  user-select:none;
-  -webkit-user-select:none;
-  touch-action:none;
-  width:100%;
-  max-width:680px;
-  margin-inline:auto;
-  z-index:4;
-}
-.mk-strip{
-  display:none;
-  gap:4px;
-  overflow-x:auto;
-  scrollbar-width:none;
-  padding-bottom:2px;
-  touch-action:pan-x;
-}
-.mk-strip::-webkit-scrollbar{display:none}
-#app[data-mode="code"] .mk-strip{display:flex}
-.mk-rows{display:flex;flex-direction:column;gap:5px}
-.mk-row{display:flex;gap:4px;width:100%}
-.mk-pad{padding-inline:4.5%}
-.mk{
-  flex:1 1 0;
-  min-width:0;
-  height:42px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:5px;
-  font:600 16px/1 var(--mono);
-  color:var(--fg);
-  background:color-mix(in srgb,var(--zone,var(--key)) 14%,var(--key));
-  border:1px solid color-mix(in srgb,var(--zone,var(--line)) 42%,var(--line));
-  border-bottom:3px solid color-mix(in srgb,var(--zone,var(--line)) 55%,#000);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
-  touch-action:none;
-  user-select:none;
-  -webkit-user-select:none;
-  transition:transform .04s,background-color .08s,box-shadow .1s;
-}
-#mKeyboard[data-ks="solid"] .mk:not(.mk-fn):not(.mk-sp){
-  background:color-mix(in srgb,var(--zone,var(--key)) 28%,var(--key));
-  border-color:color-mix(in srgb,var(--zone,var(--line)) 58%,var(--line));
-}
-.mk.mk-sym{
-  flex:none;
-  min-width:34px;
-  height:31px;
-  padding:0 9px;
-  font-size:13px;
-  touch-action:pan-x;
-}
-.mk.mk-fn{
-  background:var(--panel);
-  border-color:var(--line);
-  border-bottom-color:#05060a;
-  color:var(--dim);
-  font:700 12px/1 var(--ui);
-  letter-spacing:.06em;
-}
-.mk.mk-fn.on{background:var(--cyan);color:#090A0F;border-color:var(--cyan)}
-.mk.mk-sp{font:700 11px/1 var(--ui);letter-spacing:.16em;color:var(--dim)}
-.mk.mk-ent{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
-.mk.next{
-  background:var(--accent)!important;
-  border-color:var(--accent)!important;
-  border-bottom-color:#7f9a00!important;
-  color:#090A0F!important;
-  font-weight:700;
-  box-shadow:0 0 0 1px var(--accent),0 0 14px color-mix(in srgb,var(--accent) 65%,transparent);
-  z-index:2;
-}
-.mk.hit{background:var(--cyan)!important;border-color:var(--cyan)!important;color:#001417!important;transform:translateY(2px)}
-.mk.miss{background:var(--err)!important;border-color:var(--err)!important;color:#fff!important;transform:translateY(2px)}
-.mk.pressed{transform:translateY(2px);border-bottom-width:1px}
-
-/* Coarse-pointer devices (phones & tablets): reveal mobile quick-action bar & built-in keyboard */
+/* Coarse-pointer devices (phones & tablets): reveal mobile quick-action bar */
 @media (pointer:coarse),(max-width:768px){
-  #mobileBar{display:flex;padding:4px 0}
-  .mb-btn{min-height:31px;padding:4px 8px;font-size:11px}
-  #app[data-mkb="1"]:not([data-kbd-open="1"]):not([data-sys-kbd="1"]) #mKeyboard{display:flex}
+  #mobileBar{display:flex;padding:5px 0}
+  .mb-btn{min-height:34px;padding:5px 10px;font-size:12px}
   .hint{font-size:11px}
   .hint-pc{display:none}
   .hint-touch{display:inline}
   #toast{top:calc(env(safe-area-inset-top,0px) + 118px);bottom:auto;font-size:12px;padding:6px 12px}
-}
-@media (max-height:700px) and (max-width:768px){
-  .mk{height:38px;font-size:15px}
-  .mk.mk-sym{height:28px;font-size:12px}
-}
-@media (max-height:500px) and (pointer:coarse){
-  #mKeyboard{gap:3px;padding:3px 0}
-  .mk-rows{gap:3px}
-  .mk{height:30px;font-size:13px}
-  .mk.mk-sym{height:25px;font-size:11px}
 }
 
 /* Mobile layout (phones & narrow portrait screens) */
@@ -942,7 +850,7 @@ body.is-hidden #app::before{animation-play-state:paused}
       <div class="stage" id="classicStage">
         <div class="progress" id="classicProgress"></div>
         <div class="typebox" id="classicBox"></div>
-        <p class="hint"><span class="hint-pc"><kbd>Tab</kbd> or <kbd>Esc</kbd> restarts</span><span class="hint-touch">Tap the keys below to type</span></p>
+        <p class="hint"><span class="hint-pc"><kbd>Tab</kbd> or <kbd>Esc</kbd> restarts</span><span class="hint-touch">Tap the box or Tap to type below</span></p>
       </div>
       <div class="results" id="results" hidden></div>
     </section>
@@ -970,6 +878,8 @@ body.is-hidden #app::before{animation-play-state:paused}
           <button class="ide-btn acad-only" id="btnTree"></button>
           <button class="ide-btn acad-only" id="btnTry"></button>
           <button class="ide-btn" id="btnIndent"></button>
+          <button class="ide-btn" id="btnShuffle" title="Auto-randomize on next snippet/lesson (off / this language / all languages)"></button>
+          <button class="ide-btn" id="btnRand" title="Roll a random code snippet or lesson now">Random</button>
           <button class="ide-btn" id="btnSnippet">Next snippet</button>
         </div>
         <div class="langbar" id="langBar" aria-label="Language"></div>
@@ -1021,14 +931,12 @@ body.is-hidden #app::before{animation-play-state:paused}
   </main>
 
   <div id="mobileBar" aria-label="Touch typing controls">
+    <label class="mb-btn mb-pri" id="mbType" for="trap">Tap to type</label>
     <button class="mb-btn" id="mbRestart" type="button">↻ Restart</button>
     <button class="mb-btn mb-code" id="mbTab" type="button">⇥ Tab</button>
     <button class="mb-btn mb-rain" id="mbPause" type="button">⏸ Pause</button>
-    <label class="mb-btn" id="mbType" for="trap">Sys Kbd</label>
-    <button class="mb-btn mb-pri" id="mbKb" type="button">Hide Kbd</button>
+    <button class="mb-btn" id="mbKb" type="button">Guide</button>
   </div>
-
-  <div id="mKeyboard" aria-label="On-screen touch keyboard"></div>
 
   <footer id="board">
     <div class="board-bar">
@@ -1075,7 +983,7 @@ CL.prefs = Object.assign({
   skin: 'volt', sound: true, heat: false, hands: true, mode: 'classic',
   kind: 'time', time: 30, count: 25, punct: false, nums: false,
   target: 35, unlocked: 26, autoIndent: true, file: 0, rainSet: 'words', profile: 'tactile', level: 'medium',
-  kbShow: 'auto', mkbShow: true
+  kbShow: 'auto', codeRand: 'off'
 }, CL.store.get('prefs', {}));
 CL.savePrefs = () => CL.store.set('prefs', CL.prefs);
 CL.prefs.unlocked = 26; // open access: every letter is available
@@ -1372,7 +1280,6 @@ CL.kb = (() => {
       hint.append('Next ', CL.el('b', '', name), ` · ${FINGERS[k.finger]}${shiftNote}`);
     }
     if (!animating) { animating = true; requestAnimationFrame(animate); }
-    CL.mkb && CL.mkb.setNext(ch);
   }
 
   function point(i, [x, y], zone) {
@@ -1385,7 +1292,6 @@ CL.kb = (() => {
 
   const timers = {};
   function flash(ch, ok) {
-    CL.mkb && CL.mkb.flash(ch, ok);
     const hit = lookup(ch);
     if (!hit) return;
     const k = keyEls[hit[0]];
@@ -1418,7 +1324,6 @@ CL.kb = (() => {
     root.classList.toggle('heat', CL.prefs.heat);
     root.dataset.ks = CL.prefs.kstyle;
     CL.$('.hands', root).style.display = CL.prefs.hands ? '' : 'none';
-    CL.mkb && CL.mkb.applyPrefs();
   }
 
   /* Record one typed character against the expected one: stats, flash, sound */
@@ -1430,8 +1335,6 @@ CL.kb = (() => {
   }
 
   function origin(ch) {
-    const mo = CL.mkb && CL.mkb.origin(ch);
-    if (mo) return mo;
     const h = lookup(ch);
     if (!h || !keyEls[h[0]]) return null;
     const r = keyEls[h[0]].getBoundingClientRect();
@@ -1440,328 +1343,6 @@ CL.kb = (() => {
   }
 
   return { mount, setNext, flash, stroke, refreshHeat, applyPrefs, lookup, origin };
-})();
-</script>
-<script>
-/* Built-in zero-latency tappable on-screen keyboard for mobile & tablet users */
-CL.mkb = (() => {
-  const $ = CL.$;
-  const CODE_STRIP = ['Tab', '<', '>', '/', '(', ')', '{', '}', ';', '=', '"', "'", ':', '_', '-', '[', ']', '!', '$', '#'];
-
-  const LAYERS = {
-    abc: [
-      ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
-      ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'],
-      [{ act: 'shift', lbl: '⇧', w: 1.45 }, 'z', 'x', 'c', 'v', 'b', 'n', 'm', { act: 'bksp', lbl: '⌫', w: 1.45 }],
-      [{ act: 'layer', to: 'num', lbl: '123', w: 1.4 }, ',', { k: ' ', lbl: 'SPACE', w: 4.4, cls: 'mk-sp' }, '.', { act: 'enter', lbl: '⏎', w: 1.6, cls: 'mk-ent' }]
-    ],
-    num: [
-      ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'],
-      ['-', '/', ':', ';', '(', ')', '$', '&', '@', '"'],
-      [{ act: 'layer', to: 'sym', lbl: '#+=', w: 1.45 }, '.', ',', '?', '!', "'", '_', '=', { act: 'bksp', lbl: '⌫', w: 1.45 }],
-      [{ act: 'layer', to: 'abc', lbl: 'ABC', w: 1.4 }, '<', { k: ' ', lbl: 'SPACE', w: 4.4, cls: 'mk-sp' }, '>', { act: 'enter', lbl: '⏎', w: 1.6, cls: 'mk-ent' }]
-    ],
-    sym: [
-      ['[', ']', '{', '}', '#', '%', '^', '*', '+', '='],
-      ['_', '\\', '|', '~', '<', '>', '`', '!', '?', "'"],
-      [{ act: 'layer', to: 'num', lbl: '123', w: 1.45 }, '(', ')', ';', ':', '/', '"', '$', { act: 'bksp', lbl: '⌫', w: 1.45 }],
-      [{ act: 'layer', to: 'abc', lbl: 'ABC', w: 1.4 }, ',', { k: ' ', lbl: 'SPACE', w: 4.4, cls: 'mk-sp' }, '.', { act: 'enter', lbl: '⏎', w: 1.6, cls: 'mk-ent' }]
-    ]
-  };
-
-  // Finger zone palette matching desktop keyboard for optional colour cues
-  const ZONE_MAP = {
-    '1':0,'q':0,'a':0,'z':0,'`':0,'~':0,'!':0,
-    '2':1,'w':1,'s':1,'x':1,'@':1,
-    '3':2,'e':2,'d':2,'c':2,'#':2,
-    '4':3,'5':3,'r':3,'t':3,'f':3,'g':3,'v':3,'b':3,'$':3,'%':3,
-    ' ':4,
-    '6':5,'7':5,'y':5,'u':5,'h':5,'j':5,'n':5,'m':5,'^':5,'&':5,
-    '8':6,'i':6,'k':6,',':6,'<':6,'*':6,
-    '9':7,'o':7,'l':7,'.':7,'>':7,'(':7,
-    '0':8,'p':8,';':8,':':8,'/':8,'?':8,'-':8,'_':8,'=':8,'+':8,'[':8,']':8,'{':8,'}':8,'\\':8,'|':8,"'":8,'"':8,')':8
-  };
-  const ZONE = ['#e06c9f', '#e8925a', '#d9bd4e', '#63b96b', '#8b93a7', '#3fb7b0', '#4f9be8', '#8a7ff0', '#c071d6'];
-
-  let host, stripEl, rowsEl;
-  let layer = 'abc';
-  let shift = 0; // 0 = off, 1 = once, 2 = caps lock
-  let lastShiftTap = 0;
-  let expected = null;
-  let keyNodes = new Map();
-  let actNodes = {};
-  let bkspDelay = null, bkspRepeat = null;
-  const flashTimers = new Map();
-
-  const layerHas = (name, ch) => {
-    const lo = ch.toLowerCase();
-    return LAYERS[name].some(row => row.some(item => {
-      const k = typeof item === 'string' ? item : item.k;
-      return k === ch || (name === 'abc' && k === lo);
-    }));
-  };
-
-  function clearBksp() {
-    clearTimeout(bkspDelay);
-    clearInterval(bkspRepeat);
-    bkspDelay = bkspRepeat = null;
-  }
-
-  function makeKey(item) {
-    const b = CL.el('button', 'mk');
-    b.type = 'button';
-    b.tabIndex = -1;
-    if (typeof item === 'string') {
-      const isLetter = layer === 'abc' && /^[a-z]$/.test(item);
-      const out = isLetter && shift ? item.toUpperCase() : item;
-      b.textContent = out;
-      b.dataset.k = out;
-      const z = ZONE_MAP[item.toLowerCase()];
-      if (z !== undefined) b.style.setProperty('--zone', ZONE[z]);
-      keyNodes.set(out, b);
-      if (isLetter) keyNodes.set(item, b);
-    } else {
-      if (item.w) b.style.flex = `${item.w} 1 0`;
-      if (item.cls) b.classList.add(item.cls);
-      if (item.k !== undefined) {
-        b.textContent = item.lbl || item.k;
-        b.dataset.k = item.k;
-        const z = ZONE_MAP[item.k];
-        if (z !== undefined) b.style.setProperty('--zone', ZONE[z]);
-        keyNodes.set(item.k, b);
-      } else {
-        b.classList.add('mk-fn');
-        b.dataset.act = item.act;
-        if (item.to) b.dataset.to = item.to;
-        b.textContent = item.act === 'shift' && shift === 2 ? '⇪' : item.lbl;
-        if (item.act === 'shift') b.classList.toggle('on', shift > 0);
-        if (item.act === 'layer') actNodes['layer-' + item.to] = b;
-        else actNodes[item.act] = b;
-      }
-    }
-    return b;
-  }
-
-  function buildStrip() {
-    stripEl.textContent = '';
-    CODE_STRIP.forEach(sym => {
-      const b = CL.el('button', 'mk mk-sym', sym === 'Tab' ? '⇥ Tab' : sym);
-      b.type = 'button';
-      b.tabIndex = -1;
-      if (sym === 'Tab') b.dataset.act = 'tab';
-      else b.dataset.k = sym;
-      const z = ZONE_MAP[sym];
-      if (z !== undefined) b.style.setProperty('--zone', ZONE[z]);
-      stripEl.appendChild(b);
-    });
-  }
-
-  function render() {
-    if (!rowsEl) return;
-    keyNodes.clear();
-    actNodes = {};
-    rowsEl.textContent = '';
-    LAYERS[layer].forEach((row, idx) => {
-      const r = CL.el('div', 'mk-row' + (layer === 'abc' && idx === 1 ? ' mk-pad' : ''));
-      row.forEach(item => r.appendChild(makeKey(item)));
-      rowsEl.appendChild(r);
-    });
-    paintNext();
-    applyPrefs();
-  }
-
-  function paintNext() {
-    if (!host) return;
-    host.querySelectorAll('.mk.next').forEach(el => el.classList.remove('next'));
-    if (!expected) return;
-
-    // Highlight matching key in the quick code symbol strip if visible
-    if (stripEl && getComputedStyle(stripEl).display !== 'none') {
-      const stripMatch = [...stripEl.children].find(b =>
-        (expected === '\t' && b.dataset.act === 'tab') || b.dataset.k === expected
-      );
-      if (stripMatch) {
-        stripMatch.classList.add('next');
-        stripMatch.scrollIntoView({ block: 'nearest', inline: 'center' });
-        return;
-      }
-    }
-
-    if (expected === '\n' || expected === 'Enter') {
-      actNodes.enter && actNodes.enter.classList.add('next');
-      return;
-    }
-    if (expected === '\t' || expected === 'Tab') {
-      return;
-    }
-    if (expected === 'Backspace') {
-      actNodes.bksp && actNodes.bksp.classList.add('next');
-      return;
-    }
-
-    const isUpper = /^[A-Z]$/.test(expected);
-    const isLower = /^[a-z]$/.test(expected);
-    if (layer === 'abc' && (isUpper || isLower)) {
-      const btn = keyNodes.get(expected) || keyNodes.get(expected.toLowerCase());
-      if (btn) btn.classList.add('next');
-      if (isUpper && !shift && actNodes.shift) actNodes.shift.classList.add('next');
-      if (isLower && shift && actNodes.shift) actNodes.shift.classList.add('next');
-      return;
-    }
-
-    const direct = keyNodes.get(expected);
-    if (direct) {
-      direct.classList.add('next');
-      return;
-    }
-
-    // Guide the user to the layer that contains the expected character
-    if ((isUpper || isLower) && actNodes['layer-abc']) {
-      actNodes['layer-abc'].classList.add('next');
-    } else if (layerHas('num', expected) && actNodes['layer-num']) {
-      actNodes['layer-num'].classList.add('next');
-    } else if (layerHas('sym', expected) && actNodes['layer-sym']) {
-      actNodes['layer-sym'].classList.add('next');
-    } else if (layer === 'abc' && actNodes['layer-num']) {
-      actNodes['layer-num'].classList.add('next');
-    }
-  }
-
-  function flash(ch, ok) {
-    if (!host || !host.offsetParent) return;
-    let el = null;
-    if (ch === 'Backspace') el = actNodes.bksp;
-    else if (ch === 'Enter' || ch === '\n') el = actNodes.enter;
-    else el = keyNodes.get(ch) || keyNodes.get(ch && ch.toLowerCase ? ch.toLowerCase() : ch);
-    if (!el && stripEl) el = [...stripEl.children].find(b => b.dataset.k === ch);
-    if (!el) return;
-    clearTimeout(flashTimers.get(el));
-    el.classList.remove('hit', 'miss');
-    void el.offsetWidth;
-    el.classList.add(ok ? 'hit' : 'miss');
-    flashTimers.set(el, setTimeout(() => el.classList.remove('hit', 'miss'), ok ? 120 : 240));
-  }
-
-  function trigger(btn) {
-    const act = btn.dataset.act;
-    if (act === 'layer') {
-      layer = btn.dataset.to;
-      shift = 0;
-      render();
-      return;
-    }
-    if (act === 'shift') {
-      const now = performance.now();
-      if (shift === 1 && now - lastShiftTap < 360) shift = 2;
-      else shift = shift ? 0 : 1;
-      lastShiftTap = now;
-      render();
-      return;
-    }
-    if (act === 'bksp') {
-      CL.feed && CL.feed('Backspace');
-      clearBksp();
-      bkspDelay = setTimeout(() => {
-        bkspRepeat = setInterval(() => CL.feed && CL.feed('Backspace'), 55);
-      }, 360);
-      return;
-    }
-    if (act === 'enter') {
-      CL.feed && CL.feed('Enter');
-      return;
-    }
-    if (act === 'tab') {
-      CL.feed && CL.feed('Tab');
-      return;
-    }
-    const k = btn.dataset.k;
-    if (k !== undefined) {
-      CL.feed && CL.feed(k);
-      if (shift === 1 && layer === 'abc' && /^[A-Za-z]$/.test(k)) {
-        shift = 0;
-        render();
-      }
-    }
-  }
-
-  function origin(ch) {
-    if (!host || !host.offsetParent) return null;
-    let el = keyNodes.get(ch) || keyNodes.get(ch && ch.toLowerCase ? ch.toLowerCase() : ch);
-    if (!el && stripEl) el = [...stripEl.children].find(b => b.dataset.k === ch);
-    if (!el) return null;
-    const r = el.getBoundingClientRect();
-    if (!r.width || !r.height) return null;
-    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-  }
-
-  function applyPrefs() {
-    if (!host) return;
-    host.dataset.ks = CL.prefs.kstyle || 'solid';
-  }
-
-  function mount(el) {
-    host = el;
-    if (!host) return;
-    stripEl = CL.el('div', 'mk-strip');
-    rowsEl = CL.el('div', 'mk-rows');
-    host.append(stripEl, rowsEl);
-    buildStrip();
-    render();
-
-    // Zero-latency typing on pointerdown (no 300ms delay, supports fast thumb rolls & multi-touch)
-    const activePointers = new Map();
-    const release = id => {
-      const entry = activePointers.get(id);
-      if (entry) {
-        const el = entry.sym ? entry.btn : entry;
-        el.classList.remove('pressed');
-        if (el.dataset.act === 'bksp') clearBksp();
-        activePointers.delete(id);
-      }
-    };
-
-    host.addEventListener('pointerdown', e => {
-      const btn = e.target.closest('.mk');
-      if (!btn) return;
-      // Allow horizontal swiping on the code symbol strip without firing on drag
-      if (btn.classList.contains('mk-sym')) {
-        activePointers.set(e.pointerId, { btn, x: e.clientX, y: e.clientY, sym: true });
-        btn.classList.add('pressed');
-        return;
-      }
-      e.preventDefault();
-      btn.classList.add('pressed');
-      activePointers.set(e.pointerId, btn);
-      trigger(btn);
-    });
-
-    host.addEventListener('pointerup', e => {
-      const entry = activePointers.get(e.pointerId);
-      if (entry && entry.sym) {
-        entry.btn.classList.remove('pressed');
-        activePointers.delete(e.pointerId);
-        if (Math.hypot(e.clientX - entry.x, e.clientY - entry.y) < 12) trigger(entry.btn);
-        return;
-      }
-      release(e.pointerId);
-    });
-    host.addEventListener('pointercancel', e => {
-      const entry = activePointers.get(e.pointerId);
-      if (entry && entry.sym) { entry.btn.classList.remove('pressed'); activePointers.delete(e.pointerId); return; }
-      release(e.pointerId);
-    });
-    window.addEventListener('pointerup', e => release(e.pointerId));
-    window.addEventListener('blur', clearBksp);
-  }
-
-  return {
-    mount,
-    setNext(ch) { expected = ch; paintNext(); },
-    flash,
-    origin,
-    applyPrefs,
-    reset() { layer = 'abc'; shift = 0; clearBksp(); render(); }
-  };
 })();
 </script>
 <script>
@@ -2924,8 +2505,107 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
     }
   };
   const LEVEL_NAMES = { beginner: 'Beginner', easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+  const LEVEL_KEYS = Object.keys(LEVEL_NAMES);
+  const RAND_MODES = ['off', 'lang', 'all'];
+  const RAND_LABELS = { off: 'Shuffle: off', lang: 'Shuffle: lang', all: 'Shuffle: all' };
+  const randMode = () => RAND_LABELS[CL.prefs.codeRand] ? CL.prefs.codeRand : 'off';
   const level = () => LEVEL_NAMES[CL.prefs.level] ? CL.prefs.level : 'medium';
   const snippetsFor = f => level() === 'medium' || !LEVELS[f.lang] ? f.snippets : LEVELS[f.lang][level()] || f.snippets;
+
+  /* ---------- Dynamic code randomizer (procedural templates + Academy pool) ---------- */
+  const R_NAMES = ['Ada', 'Nova', 'Kai', 'Zara', 'Milo', 'Tess', 'Ryo', 'Maya', 'Sora', 'Linus', 'Grace', 'Kenji'];
+  const R_VARS = ['score', 'total', 'limit', 'bonus', 'speed', 'count', 'level', 'delta', 'quota', 'rank'];
+  const R_FNS = ['compute', 'filterTop', 'clampVal', 'summarize', 'evaluate', 'rankItems', 'scaleUp', 'nextStep'];
+  const R_ITEMS = ['alpha', 'pulse', 'vector', 'spark', 'matrix', 'signal', 'orbit', 'cipher'];
+  const R_COLORS = ['#00f0ff', '#ccff00', '#ff9900', '#ff2a55', '#4fd18b', '#8a7ff0', '#3b82f6'];
+  const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick2 = arr => {
+    const a = CL.pick(arr);
+    let b = CL.pick(arr);
+    while (b === a) b = CL.pick(arr);
+    return [a, b];
+  };
+
+  function genDynamic(lang, lvl) {
+    const [n1, n2] = pick2(R_NAMES);
+    const [v1, v2] = pick2(R_VARS);
+    const fn = CL.pick(R_FNS);
+    const [it1, it2] = pick2(R_ITEMS);
+    const col = CL.pick(R_COLORS);
+    const a = ri(3, 19), b = ri(20, 95), step = ri(2, 9);
+    const simple = lvl === 'beginner' || lvl === 'easy';
+
+    switch (lang) {
+      case 'html':
+        return simple
+          ? `<section class="${it1}">\n    <h2>${n1} Dashboard</h2>\n    <p>${v1}: ${b}</p>\n    <button type="button">${it2}</button>\n</section>`
+          : `<article id="${it1}" data-rank="${a}">\n    <header>\n        <h3>${n1} // ${it2}</h3>\n        <span>${b} WPM</span>\n    </header>\n    <ul>\n        <li><a href="/${it1}">${n1}</a></li>\n        <li><a href="/${it2}">${n2}</a></li>\n    </ul>\n</article>`;
+      case 'css':
+        return simple
+          ? `.${it1} {\n    color: ${col};\n    padding: ${a}px ${a * 2}px;\n    border-radius: ${step}px;\n}`
+          : `.${it1} {\n    display: grid;\n    grid-template-columns: repeat(${ri(2, 4)}, 1fr);\n    gap: ${a}px;\n    background: #11131a;\n    border: 1px solid ${col};\n}\n\n.${it1}:hover {\n    transform: translateY(-${step}px);\n}`;
+      case 'js':
+        return simple
+          ? `const ${v1} = ${a};\nconst ${v2} = ${b};\nconst result = (${v1} + ${v2}) * ${step};\nconsole.log("${n1}:", result);`
+          : `function ${fn}(items, min = ${a}) {\n    return items\n        .filter(x => x.${v1} >= min)\n        .map(x => x.${v1} + ${step})\n        .reduce((sum, n) => sum + n, 0);\n}\n\nconsole.log(${fn}([{ ${v1}: ${b} }, { ${v1}: ${a} }]));`;
+      case 'php':
+        return simple
+          ? `<?php\n$${v1} = ${a};\n$${v2} = ${b};\necho "${n1}: " . ($${v1} + $${v2});`
+          : `<?php\nfunction ${fn}(array $list, int $min = ${a}): int {\n    $${v1} = 0;\n    foreach ($list as $val) {\n        if ($val >= $min) $${v1} += $val;\n    }\n    return $${v1};\n}\n\necho ${fn}([${a}, ${b}, ${a + step}]);`;
+      case 'py':
+        return simple
+          ? `${v1} = ${a}\n${v2} = ${b}\nfor i in range(${step}):\n    ${v1} += i\nprint(f"${n1}: {${v1} + ${v2}}")`
+          : `def ${fn}(values, floor=${a}):\n    picked = [v * ${step} for v in values if v >= floor]\n    return sum(picked) / len(picked) if picked else 0\n\nscores = [${a}, ${b}, ${b + step}, ${a + 2}]\nprint(f"${n1}: {${fn}(scores):.1f}")`;
+      case 'java':
+        return simple
+          ? `int ${v1} = ${a};\nint ${v2} = ${b};\nint sum = ${v1} + ${v2} * ${step};\nSystem.out.println("${n1}: " + sum);`
+          : `public class Main {\n    static int ${fn}(int[] nums, int min) {\n        int ${v1} = 0;\n        for (int n : nums) {\n            if (n >= min) ${v1} += n;\n        }\n        return ${v1};\n    }\n\n    public static void main(String[] args) {\n        System.out.println(${fn}(new int[]{${a}, ${b}, ${step}}, ${a}));\n    }\n}`;
+      case 'cs':
+        return simple
+          ? `int ${v1} = ${a};\nint ${v2} = ${b};\nConsole.WriteLine($"${n1}: {${v1} + ${v2}}");`
+          : `using System;\n\nclass Program\n{\n    static int ${fn}(int[] data, int min = ${a})\n    {\n        int ${v1} = 0;\n        foreach (var n in data)\n            if (n >= min) ${v1} += n;\n        return ${v1};\n    }\n\n    static void Main() => Console.WriteLine(${fn}(new[] { ${a}, ${b}, ${step} }));\n}`;
+      case 'c':
+        return simple
+          ? `int ${v1} = ${a};\nint ${v2} = ${b};\nint out = (${v1} + ${v2}) * ${step};\nprintf("%d\\n", out);`
+          : `#include <stdio.h>\n\nint ${fn}(const int *arr, int len) {\n    int ${v1} = 0;\n    for (int i = 0; i < len; i++) {\n        if (arr[i] >= ${a}) ${v1} += arr[i];\n    }\n    return ${v1};\n}\n\nint main(void) {\n    int nums[3] = {${a}, ${b}, ${step}};\n    printf("%d\\n", ${fn}(nums, 3));\n    return 0;\n}`;
+      case 'cpp':
+        return simple
+          ? `int ${v1} = ${a};\nint ${v2} = ${b};\nstd::cout << "${n1}: " << (${v1} + ${v2}) << "\\n";`
+          : `#include <vector>\n#include <iostream>\n\nint ${fn}(const std::vector<int>& xs) {\n    int ${v1} = 0;\n    for (int x : xs) {\n        if (x >= ${a}) ${v1} += x;\n    }\n    return ${v1};\n}\n\nint main() {\n    std::cout << ${fn}({${a}, ${b}, ${a + step}});\n}`;
+      case 'swift':
+        return simple
+          ? `let ${v1} = ${a}\nvar ${v2} = ${b}\n${v2} += ${v1} * ${step}\nprint("${n1}: \\(${v2})")`
+          : `func ${fn}(_ values: [Int], min: Int = ${a}) -> Int {\n    return values.filter { $0 >= min }.reduce(0, +)\n}\n\nlet ${v1} = [${a}, ${b}, ${step}, ${b + a}]\nprint("${n1}: \\(${fn}(${v1}))")`;
+      case 'ts':
+        return simple
+          ? `const ${v1}: number = ${a};\nconst ${v2}: string = "${n1}";\nconsole.log(\`\${${v2}} => \${${v1} * ${step}}\`);`
+          : `interface Entry {\n    name: string;\n    ${v1}: number;\n}\n\nexport function ${fn}(rows: Entry[], min = ${a}): Entry[] {\n    return rows\n        .filter(r => r.${v1} >= min)\n        .sort((x, y) => y.${v1} - x.${v1});\n}\n\nconst top = ${fn}([{ name: "${n1}", ${v1}: ${b} }, { name: "${n2}", ${v1}: ${a} }]);`;
+      case 'rs':
+        return simple
+          ? `let ${v1}: i32 = ${a};\nlet mut ${v2}: i32 = ${b};\n${v2} += ${v1} * ${step};\nprintln!("${n1}: {}", ${v2});`
+          : `fn ${fn}(nums: &[i32], min: i32) -> i32 {\n    nums.iter()\n        .copied()\n        .filter(|&n| n >= min)\n        .map(|n| n + ${step})\n        .sum()\n}\n\nfn main() {\n    let data = [${a}, ${b}, ${step}, ${a + b}];\n    println!("${n1}: {}", ${fn}(&data, ${a}));\n}`;
+      default:
+        return `const ${v1} = ${a + b};`;
+    }
+  }
+
+  function sylSnippets(lang, lvl) {
+    const track = CL.syl && CL.syl[lang];
+    if (!track || !track.S) return [];
+    const allow = { beginner: new Set(['B']), easy: new Set(['B', 'I']), medium: new Set(['I', 'A']), hard: new Set(['A', 'P', 'C']) }[lvl];
+    const all = [], matched = [];
+    track.S.forEach(([, d, items]) => {
+      items.forEach(([, , code]) => {
+        if (!code) return;
+        const nLines = code.split('\n').length;
+        all.push(code);
+        if (allow && allow.has(d) && (lvl !== 'beginner' || nLines <= 6) && (lvl !== 'easy' || nLines <= 10)) {
+          matched.push(code);
+        }
+      });
+    });
+    return matched.length ? matched : all;
+  }
 
   /* the saved file was once an index into [cpp, py, ts, js, rs]; it is now the language key */
   const OLD_ORDER = ['cpp', 'py', 'ts', 'js', 'rs'];
@@ -3092,7 +2772,57 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
 
   /* ---------- typing state ---------- */
   let file, text, cls, spans, lineOf, colOf, lines, status, pos, started, last, lastOk, total, good, streak, done, indented, caret, finalWpm, mapFrame;
-  const which = {};
+  let customText = null, isRandomRun = false;
+  const which = {}, recent = [];
+
+  function syncRandUI() {
+    const rm = randMode(), btn = $('#btnShuffle');
+    if (btn) {
+      btn.textContent = RAND_LABELS[rm];
+      btn.classList.toggle('on', rm !== 'off');
+    }
+    const nextBtn = $('#btnSnippet');
+    if (nextBtn) {
+      if (acad()) nextBtn.textContent = rm !== 'off' ? 'Random lesson >>' : 'Next lesson >>';
+      else nextBtn.textContent = rm !== 'off' ? 'Next random' : 'Next snippet';
+    }
+  }
+
+  function pickRandom(scope = 'all', keepLevel = false) {
+    let f = FILES[fileIdx()];
+    let lvl = level();
+    if (scope === 'all') {
+      const otherFiles = FILES.filter(x => x.lang !== f.lang);
+      f = CL.pick(otherFiles.length ? otherFiles : FILES);
+      if (!keepLevel) lvl = CL.pick(LEVEL_KEYS);
+      CL.prefs.flang = f.lang;
+      CL.prefs.level = lvl;
+      CL.savePrefs();
+    } else if (!keepLevel) {
+      lvl = level();
+    }
+    const base = lvl === 'medium' || !LEVELS[f.lang] ? f.snippets : LEVELS[f.lang][lvl] || f.snippets;
+    const pool = [...base, ...sylSnippets(f.lang, lvl)];
+    for (let i = 0; i < 4; i++) pool.push(genDynamic(f.lang, lvl));
+    const fresh = pool.filter(s => s !== text && !recent.includes(s));
+    const chosen = CL.pick(fresh.length ? fresh : pool);
+    recent.push(chosen);
+    if (recent.length > 10) recent.shift();
+    customText = chosen;
+    isRandomRun = true;
+    load();
+    CL.toast && CL.toast(`Random // ${f.label} · ${LEVEL_NAMES[lvl]}`);
+  }
+
+  function randomize() {
+    const scope = randMode() === 'lang' ? 'lang' : 'all';
+    if (acad()) {
+      CL.acad.random(scope);
+      load();
+      return;
+    }
+    pickRandom(scope);
+  }
 
   const bestOf = lang => {
     const b = CL.store.get('bests', {});
@@ -3124,11 +2854,15 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
   }
 
   function load() {
-    if (acad()) { file = CL.acad.file(); text = CL.acad.text(); }
+    if (acad()) { file = CL.acad.file(); text = CL.acad.text(); customText = null; isRandomRun = false; }
     else {
       file = FILES[fileIdx()];
-      const list = snippetsFor(file);
-      text = list[(which[slot()] || 0) % list.length];
+      if (customText !== null) {
+        text = customText;
+      } else {
+        const list = snippetsFor(file);
+        text = list[(which[slot()] || 0) % list.length];
+      }
     }
     cls = highlight(text, file.lang);
     status = new Array(text.length).fill('');
@@ -3169,11 +2903,16 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
     CL.lang.tag($('#crumbs'), file.lang, [...file.path, file.name].join('  ›  '), 14);
     CL.lang.tag($('#sbLang'), file.lang, `${file.label} · ${LEVEL_NAMES[level()]}`, 14);
     if (!acad()) {
-      const n = snippetsFor(file).length;
-      $('#sbHint').textContent = `Esc restarts · snippet ${((which[slot()] || 0) % n) + 1}/${n}`;
+      const rm = randMode(), n = snippetsFor(file).length;
+      $('#sbHint').textContent = rm !== 'off'
+        ? `Esc restarts · ${RAND_LABELS[rm]}`
+        : isRandomRun
+          ? 'Esc restarts · randomized'
+          : `Esc restarts · snippet ${((which[slot()] || 0) % n) + 1}/${n}`;
     }
     [...$('#ideLevel').children].forEach(b => b.classList.toggle('on', b.dataset.v === level()));
     $('#btnIndent').textContent = `Auto-indent: ${CL.prefs.autoIndent ? 'on' : 'off'}`;
+    syncRandUI();
     update();
     CL.acad && CL.acad.sync();
   }
@@ -3329,23 +3068,39 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
     const panel = $('#codeDone');
     panel.textContent = '';
     const left = status.filter(s => s === 'no').length;
-    const btn = CL.el('button', 'primary', 'Next snippet (Enter)');
+    const btn = CL.el('button', 'primary', randMode() !== 'off' ? 'Next random (Enter)' : 'Next snippet (Enter)');
     btn.onclick = nextSnippet;
+    const rbtn = CL.el('button', 'chip', 'Randomize');
+    rbtn.onclick = randomize;
+    const actions = CL.el('div', 'done-actions');
+    actions.append(btn, rbtn);
     const mark = CL.lang.logo(file.lang, 48);
     mark.classList.add('done-logo');
     panel.append(
       mark,
       CL.el('b', '', `${finalWpm} WPM`),
       CL.el('div', '', `${accuracy()}% accuracy · ${seconds}s · ${left} uncorrected · ${isBest ? 'new best' : 'best ' + bests[id]} for ${file.label} ${LEVEL_NAMES[level()]}`),
-      btn
+      actions
     );
     panel.hidden = false;
     langBar();
   }
 
   function nextSnippet() {
-    if (acad()) CL.acad.next();
-    else which[slot()] = ((which[slot()] || 0) + 1) % snippetsFor(file).length;
+    const rm = randMode();
+    if (acad()) {
+      if (rm !== 'off') CL.acad.random(rm);
+      else CL.acad.next();
+      load();
+      return;
+    }
+    if (rm !== 'off') {
+      pickRandom(rm);
+      return;
+    }
+    customText = null;
+    isRandomRun = false;
+    which[slot()] = ((which[slot()] || 0) + 1) % snippetsFor(file).length;
     load();
   }
 
@@ -3356,7 +3111,12 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
         const b = e.target.closest('button');
         if (!b) return;
         if (acad()) CL.acad.jump(b.dataset.l);
-        else { CL.prefs.flang = b.dataset.l; CL.savePrefs(); load(); }
+        else {
+          CL.prefs.flang = b.dataset.l;
+          CL.savePrefs();
+          if (randMode() !== 'off') pickRandom('lang', true);
+          else { customText = null; isRandomRun = false; load(); }
+        }
       };
       const lv = $('#ideLevel');
       Object.keys(LEVEL_NAMES).forEach(v => lv.appendChild(CL.el('button', '', LEVEL_NAMES[v])).dataset.v = v);
@@ -3365,10 +3125,26 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
         if (!b) return;
         CL.prefs.level = b.dataset.v;
         CL.savePrefs();
-        load();
+        if (randMode() !== 'off') pickRandom('lang', true);
+        else { customText = null; isRandomRun = false; load(); }
       };
+      $('#btnShuffle').onclick = () => {
+        const next = RAND_MODES[(RAND_MODES.indexOf(randMode()) + 1) % RAND_MODES.length];
+        CL.prefs.codeRand = next;
+        CL.savePrefs();
+        syncRandUI();
+        if (next !== 'off') randomize();
+        else {
+          customText = null;
+          isRandomRun = false;
+          load();
+          CL.toast && CL.toast('Shuffle off // sequential order');
+        }
+      };
+      $('#btnRand').onclick = randomize;
       $('#btnSnippet').onclick = nextSnippet;
       $('#btnIndent').onclick = () => { CL.prefs.autoIndent = !CL.prefs.autoIndent; CL.savePrefs(); load(); };
+      syncRandUI();
     },
     enter() { load(); ticker = setInterval(() => { if (started && !done) statusLive(); }, 300); },
     leave() { clearInterval(ticker); },
@@ -3388,6 +3164,7 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
     },
     resize() { update(); },
     reload: load,
+    randomize,
     highlight,
     live() { return { wpm: wpm(), acc: accuracy(), third: streak, label: 'streak' }; }
   };
@@ -4373,9 +4150,10 @@ CL.acad = (() => {
 
   function sync() {
     const a = on(), ide = $('#ide');
+    const rm = P.codeRand && P.codeRand !== 'off' ? P.codeRand : 'off';
     ide.dataset.m = a ? 'acad' : 'free';
     [...$('#ideMode').children].forEach(b => b.classList.toggle('on', b.dataset.v === (a ? 'acad' : 'free')));
-    $('#btnSnippet').textContent = a ? 'Next lesson >>' : 'Next snippet';
+    $('#btnSnippet').textContent = a ? (rm !== 'off' ? 'Random lesson >>' : 'Next lesson >>') : (rm !== 'off' ? 'Next random' : 'Next snippet');
     if (!a) return;
     const c = cur(), f = $('#acadFile');
     reveal(c);
@@ -4384,7 +4162,7 @@ CL.acad = (() => {
     $('#briefTxt').replaceChildren(...c.intel.split('`').map((s, k) => k % 2 ? CL.el('code', '', s) : s));
     CL.lang.tag($('#sbLang'), c.l, `${SYL[c.l].label} // ${DIFF[c.d]}`, 14);
     $('#sbLang').title = c.name;
-    $('#sbHint').textContent = 'Esc restarts lesson';
+    $('#sbHint').textContent = rm !== 'off' ? `Esc restarts · Shuffle: ${rm}` : 'Esc restarts lesson';
     tree();
     symbar();
     standby();
@@ -4400,6 +4178,21 @@ CL.acad = (() => {
     P.alast = Object.assign({}, P.alast, { [n.l]: n.id });
     reveal(n);
     CL.savePrefs();
+  }
+
+  function random(scope = 'all') {
+    const c = cur();
+    const base = scope === 'lang' ? ALL.filter(o => o.l === c.l) : ALL;
+    const others = base.filter(o => o.id !== c.id);
+    const pool = others.length ? others : base;
+    const uncleared = pool.filter(o => !done(o));
+    const hit = CL.pick(uncleared.length ? uncleared : pool);
+    if (!hit) return;
+    P.alid = hit.id;
+    P.alast = Object.assign({}, P.alast, { [hit.l]: hit.id });
+    reveal(hit);
+    CL.savePrefs();
+    CL.toast && CL.toast(`Random // ${SYL[hit.l].label} · ${hit.title}`);
   }
 
   /* language bar: progress per language, and a jump to where the learner left off in it */
@@ -4429,12 +4222,17 @@ CL.acad = (() => {
     tree();
     if (rank() !== was) CL.toast(`RANK UP // ${rank()}`);
     const tag = fresh ? `[✓] CLEARED${big ? ' · ' + DIFF[c.d] + ' BADGE' : ''} · +${gain} XP` : w > before ? 'new best' : `best ${before}`;
-    const btn = CL.el('button', 'primary', 'Next lesson >> (Tab / Enter)'), p = $('#codeDone');
+    const rm = P.codeRand && P.codeRand !== 'off';
+    const btn = CL.el('button', 'primary', rm ? 'Random lesson >> (Tab / Enter)' : 'Next lesson >> (Tab / Enter)'), p = $('#codeDone');
     btn.onclick = advance;
+    const rbtn = CL.el('button', 'chip', 'Randomize');
+    rbtn.onclick = () => CL.code.randomize();
+    const actions = CL.el('div', 'done-actions');
+    actions.append(btn, rbtn);
     p.textContent = '';
     const mark = CL.lang.logo(c.l, 48);
     mark.classList.add('done-logo');
-    p.append(mark, CL.el('b', '', `${w} WPM`), CL.el('div', '', `${acc}% accuracy · ${secs}s · ${tag}`), btn);
+    p.append(mark, CL.el('b', '', `${w} WPM`), CL.el('div', '', `${acc}% accuracy · ${secs}s · ${tag}`), actions);
     p.hidden = false;
   }
 
@@ -4458,7 +4256,7 @@ CL.acad = (() => {
     else if (e.key === 'Enter') { const q = find.value.trim().toLowerCase(), hit = ALL.find(o => match(o, q)); if (hit) pick(hit.id); }
   };
 
-  return { on, file, text: () => cur().code, sync, sym, prog, finish, next, langs, jump };
+  return { on, file, text: () => cur().code, sync, sym, prog, finish, next, random, langs, jump };
 })();
 </script>
 <script>
@@ -4515,8 +4313,7 @@ CL.rain = (() => {
     const b = CL.el('button', 'primary', button);
     b.onclick = () => {
       if (state === 'paused') resume(); else start();
-      const app = $('#app');
-      if (CL.focusTouch && app && app.dataset.mkb !== '1' && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) CL.focusTouch();
+      if (CL.focusTouch && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) CL.focusTouch();
     };
     o.appendChild(b);
   }
@@ -4831,14 +4628,13 @@ CL.rain = (() => {
 /* Layout panel: zoom and placement for the whole app. Everything is a saved preference; nothing gates anything. */
 CL.layout = (() => {
   const $ = CL.$, P = CL.prefs, root = document.documentElement;
-  const KEYS = ['zUi', 'zText', 'zKb', 'kbShow', 'mkbShow', 'kbPos', 'kbAlign', 'treeSide', 'tryPos', 'treeW', 'tryW', 'tryH', 'pos', 'caret'];
+  const KEYS = ['zUi', 'zText', 'zKb', 'kbShow', 'kbPos', 'kbAlign', 'treeSide', 'tryPos', 'treeW', 'tryW', 'tryH', 'pos', 'caret'];
   const get = (k, d) => P[k] === undefined ? d : P[k];
   const isCompact = () => innerWidth <= 768;
   const kbShown = () => {
     const v = get('kbShow', 'auto');
     return v === 'auto' ? !isCompact() : v === 'show';
   };
-  const mkbShown = () => P.mkbShow !== false;
   let frame;
 
   function syncKbButtons() {
@@ -4848,12 +4644,10 @@ CL.layout = (() => {
       btn.textContent = `Keyboard: ${shown ? 'on' : 'off'}`;
       btn.classList.toggle('off', !shown);
     }
-    const mShown = mkbShown();
     const mb = $('#mbKb');
     if (mb) {
-      mb.textContent = mShown ? 'Hide Kbd' : 'App Kbd';
-      mb.classList.toggle('mb-pri', !mShown);
-      mb.classList.toggle('on', mShown);
+      mb.textContent = shown ? 'Hide guide' : 'Guide';
+      mb.classList.toggle('on', shown);
     }
   }
 
@@ -4864,19 +4658,11 @@ CL.layout = (() => {
     apply();
   }
 
-  function toggleMkb() {
-    P.mkbShow = !mkbShown();
-    if (P.mkbShow && document.activeElement === $('#trap')) $('#trap').blur();
-    CL.savePrefs();
-    apply();
-  }
-
   function apply() {
     const app = $('#app'), ide = $('#ide'), z = isCompact() ? 1 : get('zUi', 1);
     app.style.zoom = z === 1 ? '' : z;
     root.style.setProperty('--tz', get('zText', 1));
     app.dataset.kbShow = kbShown() ? '1' : '0';
-    app.dataset.mkb = mkbShown() ? '1' : '0';
     app.dataset.kb = get('kbPos', 'bottom');
     app.dataset.ka = get('kbAlign', 'center');
     app.dataset.cm = get('caret', 'smooth');
@@ -5095,7 +4881,7 @@ CL.layout = (() => {
   $('#editDone').onclick = () => edit(false);
   $('#editReset').onclick = resetAll;
 
-  return { apply, kbShown, toggleKb, mkbShown, toggleMkb };
+  return { apply, kbShown, toggleKb };
 })();
 </script>
 <script>
@@ -5340,7 +5126,6 @@ CL.offline = (() => {
     CL.savePrefs();
     CL.kb.setNext(null);
     CL.fx.reset();
-    CL.mkb && CL.mkb.reset();
     CL.resetTouch && CL.resetTouch();
     closeTools();
     CL[mode].enter();
@@ -5428,8 +5213,7 @@ CL.offline = (() => {
 
     const mbType = $('#mbType');
     if (mbType) {
-      mbType.textContent = kbdOpen ? 'Hide Sys' : focused ? 'Sys Active' : 'Sys Kbd';
-      mbType.classList.toggle('on', kbdOpen || focused);
+      mbType.textContent = kbdOpen ? 'Hide kbd' : focused ? 'Typing…' : 'Tap to type';
     }
 
     const compact = innerWidth <= 768;
@@ -5526,7 +5310,7 @@ CL.offline = (() => {
       down = null;
       if (moved) return;
       if (e.target.closest(NON_TYPING)) return;
-      if (isTouchLike() && $('#app').dataset.mkb !== '1') CL.focusTouch();
+      if (isTouchLike()) CL.focusTouch();
     });
 
     // Mobile quick-action bar: #mbType is a pure native <label for="trap"> for reliable Android & iOS keyboard opening
@@ -5557,9 +5341,8 @@ CL.offline = (() => {
     };
     keepFocusBtn($('#mbRestart'), () => { resetTrap(); feed('Escape'); return false; });
     keepFocusBtn($('#mbTab'), () => { feed('Tab'); return false; });
-    keepFocusBtn($('#mbPause'), () => CL.rain.togglePause() === 'playing' && isTouchLike() && $('#app').dataset.mkb !== '1');
-    const mbKb = $('#mbKb');
-    if (mbKb) mbKb.onclick = () => CL.layout.toggleMkb();
+    keepFocusBtn($('#mbPause'), () => CL.rain.togglePause() === 'playing' && isTouchLike());
+    keepFocusBtn($('#mbKb'), () => { CL.layout.toggleKb(); return false; });
   }
 
   function focusState() {
@@ -5568,7 +5351,6 @@ CL.offline = (() => {
 
   function init() {
     CL.kb.mount($('#keyboard'));
-    CL.mkb && CL.mkb.mount($('#mKeyboard'));
     labels();
     CL.layout.apply();
     syncViewport();

@@ -147,9 +147,10 @@ CL.acad = (() => {
 
   function sync() {
     const a = on(), ide = $('#ide');
+    const rm = P.codeRand && P.codeRand !== 'off' ? P.codeRand : 'off';
     ide.dataset.m = a ? 'acad' : 'free';
     [...$('#ideMode').children].forEach(b => b.classList.toggle('on', b.dataset.v === (a ? 'acad' : 'free')));
-    $('#btnSnippet').textContent = a ? 'Next lesson >>' : 'Next snippet';
+    $('#btnSnippet').textContent = a ? (rm !== 'off' ? 'Random lesson >>' : 'Next lesson >>') : (rm !== 'off' ? 'Next random' : 'Next snippet');
     if (!a) return;
     const c = cur(), f = $('#acadFile');
     reveal(c);
@@ -158,7 +159,7 @@ CL.acad = (() => {
     $('#briefTxt').replaceChildren(...c.intel.split('`').map((s, k) => k % 2 ? CL.el('code', '', s) : s));
     CL.lang.tag($('#sbLang'), c.l, `${SYL[c.l].label} // ${DIFF[c.d]}`, 14);
     $('#sbLang').title = c.name;
-    $('#sbHint').textContent = 'Esc restarts lesson';
+    $('#sbHint').textContent = rm !== 'off' ? `Esc restarts · Shuffle: ${rm}` : 'Esc restarts lesson';
     tree();
     symbar();
     standby();
@@ -174,6 +175,21 @@ CL.acad = (() => {
     P.alast = Object.assign({}, P.alast, { [n.l]: n.id });
     reveal(n);
     CL.savePrefs();
+  }
+
+  function random(scope = 'all') {
+    const c = cur();
+    const base = scope === 'lang' ? ALL.filter(o => o.l === c.l) : ALL;
+    const others = base.filter(o => o.id !== c.id);
+    const pool = others.length ? others : base;
+    const uncleared = pool.filter(o => !done(o));
+    const hit = CL.pick(uncleared.length ? uncleared : pool);
+    if (!hit) return;
+    P.alid = hit.id;
+    P.alast = Object.assign({}, P.alast, { [hit.l]: hit.id });
+    reveal(hit);
+    CL.savePrefs();
+    CL.toast && CL.toast(`Random // ${SYL[hit.l].label} · ${hit.title}`);
   }
 
   /* language bar: progress per language, and a jump to where the learner left off in it */
@@ -203,12 +219,17 @@ CL.acad = (() => {
     tree();
     if (rank() !== was) CL.toast(`RANK UP // ${rank()}`);
     const tag = fresh ? `[✓] CLEARED${big ? ' · ' + DIFF[c.d] + ' BADGE' : ''} · +${gain} XP` : w > before ? 'new best' : `best ${before}`;
-    const btn = CL.el('button', 'primary', 'Next lesson >> (Tab / Enter)'), p = $('#codeDone');
+    const rm = P.codeRand && P.codeRand !== 'off';
+    const btn = CL.el('button', 'primary', rm ? 'Random lesson >> (Tab / Enter)' : 'Next lesson >> (Tab / Enter)'), p = $('#codeDone');
     btn.onclick = advance;
+    const rbtn = CL.el('button', 'chip', 'Randomize');
+    rbtn.onclick = () => CL.code.randomize();
+    const actions = CL.el('div', 'done-actions');
+    actions.append(btn, rbtn);
     p.textContent = '';
     const mark = CL.lang.logo(c.l, 48);
     mark.classList.add('done-logo');
-    p.append(mark, CL.el('b', '', `${w} WPM`), CL.el('div', '', `${acc}% accuracy · ${secs}s · ${tag}`), btn);
+    p.append(mark, CL.el('b', '', `${w} WPM`), CL.el('div', '', `${acc}% accuracy · ${secs}s · ${tag}`), actions);
     p.hidden = false;
   }
 
@@ -232,5 +253,5 @@ CL.acad = (() => {
     else if (e.key === 'Enter') { const q = find.value.trim().toLowerCase(), hit = ALL.find(o => match(o, q)); if (hit) pick(hit.id); }
   };
 
-  return { on, file, text: () => cur().code, sync, sym, prog, finish, next, langs, jump };
+  return { on, file, text: () => cur().code, sync, sym, prog, finish, next, random, langs, jump };
 })();

@@ -51,8 +51,7 @@ CL.rain = (() => {
     const b = CL.el('button', 'primary', button);
     b.onclick = () => {
       if (state === 'paused') resume(); else start();
-      const app = $('#app');
-      if (CL.focusTouch && app && app.dataset.mkb !== '1' && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) CL.focusTouch();
+      if (CL.focusTouch && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) CL.focusTouch();
     };
     o.appendChild(b);
   }

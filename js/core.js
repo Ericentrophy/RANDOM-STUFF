@@ -25,7 +25,7 @@ CL.prefs = Object.assign({
   skin: 'volt', sound: true, heat: false, hands: true, mode: 'classic',
   kind: 'time', time: 30, count: 25, punct: false, nums: false,
   target: 35, unlocked: 26, autoIndent: true, file: 0, rainSet: 'words', profile: 'tactile', level: 'medium',
-  kbShow: 'auto', mkbShow: true
+  kbShow: 'auto', codeRand: 'off'
 }, CL.store.get('prefs', {}));
 CL.savePrefs = () => CL.store.set('prefs', CL.prefs);
 CL.prefs.unlocked = 26; // open access: every letter is available

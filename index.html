@@ -60,7 +60,7 @@
       <div class="stage" id="classicStage">
         <div class="progress" id="classicProgress"></div>
         <div class="typebox" id="classicBox"></div>
-        <p class="hint"><span class="hint-pc"><kbd>Tab</kbd> or <kbd>Esc</kbd> restarts</span><span class="hint-touch">Tap the keys below to type</span></p>
+        <p class="hint"><span class="hint-pc"><kbd>Tab</kbd> or <kbd>Esc</kbd> restarts</span><span class="hint-touch">Tap the box or Tap to type below</span></p>
       </div>
       <div class="results" id="results" hidden></div>
     </section>
@@ -88,6 +88,8 @@
           <button class="ide-btn acad-only" id="btnTree"></button>
           <button class="ide-btn acad-only" id="btnTry"></button>
           <button class="ide-btn" id="btnIndent"></button>
+          <button class="ide-btn" id="btnShuffle" title="Auto-randomize on next snippet/lesson (off / this language / all languages)"></button>
+          <button class="ide-btn" id="btnRand" title="Roll a random code snippet or lesson now">Random</button>
           <button class="ide-btn" id="btnSnippet">Next snippet</button>
         </div>
         <div class="langbar" id="langBar" aria-label="Language"></div>
@@ -139,14 +141,12 @@
   </main>
 
   <div id="mobileBar" aria-label="Touch typing controls">
+    <label class="mb-btn mb-pri" id="mbType" for="trap">Tap to type</label>
     <button class="mb-btn" id="mbRestart" type="button">↻ Restart</button>
     <button class="mb-btn mb-code" id="mbTab" type="button">⇥ Tab</button>
     <button class="mb-btn mb-rain" id="mbPause" type="button">⏸ Pause</button>
-    <label class="mb-btn" id="mbType" for="trap">Sys Kbd</label>
-    <button class="mb-btn mb-pri" id="mbKb" type="button">Hide Kbd</button>
+    <button class="mb-btn" id="mbKb" type="button">Guide</button>
   </div>
-
-  <div id="mKeyboard" aria-label="On-screen touch keyboard"></div>
 
   <footer id="board">
     <div class="board-bar">
@@ -169,7 +169,6 @@
 <script src="js/logos.js"></script>
 <script src="js/lang.js"></script>
 <script src="js/keyboard.js"></script>
-<script src="js/mkeyboard.js"></script>
 <script src="js/fx.js"></script>
 <script src="js/typer.js"></script>
 <script src="js/practice.js"></script>

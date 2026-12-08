@@ -1,14 +1,13 @@
 /* Layout panel: zoom and placement for the whole app. Everything is a saved preference; nothing gates anything. */
 CL.layout = (() => {
   const $ = CL.$, P = CL.prefs, root = document.documentElement;
-  const KEYS = ['zUi', 'zText', 'zKb', 'kbShow', 'mkbShow', 'kbPos', 'kbAlign', 'treeSide', 'tryPos', 'treeW', 'tryW', 'tryH', 'pos', 'caret'];
+  const KEYS = ['zUi', 'zText', 'zKb', 'kbShow', 'kbPos', 'kbAlign', 'treeSide', 'tryPos', 'treeW', 'tryW', 'tryH', 'pos', 'caret'];
   const get = (k, d) => P[k] === undefined ? d : P[k];
   const isCompact = () => innerWidth <= 768;
   const kbShown = () => {
     const v = get('kbShow', 'auto');
     return v === 'auto' ? !isCompact() : v === 'show';
   };
-  const mkbShown = () => P.mkbShow !== false;
   let frame;
 
   function syncKbButtons() {
@@ -18,12 +17,10 @@ CL.layout = (() => {
       btn.textContent = `Keyboard: ${shown ? 'on' : 'off'}`;
       btn.classList.toggle('off', !shown);
     }
-    const mShown = mkbShown();
     const mb = $('#mbKb');
     if (mb) {
-      mb.textContent = mShown ? 'Hide Kbd' : 'App Kbd';
-      mb.classList.toggle('mb-pri', !mShown);
-      mb.classList.toggle('on', mShown);
+      mb.textContent = shown ? 'Hide guide' : 'Guide';
+      mb.classList.toggle('on', shown);
     }
   }
 
@@ -34,19 +31,11 @@ CL.layout = (() => {
     apply();
   }
 
-  function toggleMkb() {
-    P.mkbShow = !mkbShown();
-    if (P.mkbShow && document.activeElement === $('#trap')) $('#trap').blur();
-    CL.savePrefs();
-    apply();
-  }
-
   function apply() {
     const app = $('#app'), ide = $('#ide'), z = isCompact() ? 1 : get('zUi', 1);
     app.style.zoom = z === 1 ? '' : z;
     root.style.setProperty('--tz', get('zText', 1));
     app.dataset.kbShow = kbShown() ? '1' : '0';
-    app.dataset.mkb = mkbShown() ? '1' : '0';
     app.dataset.kb = get('kbPos', 'bottom');
     app.dataset.ka = get('kbAlign', 'center');
     app.dataset.cm = get('caret', 'smooth');
@@ -265,5 +254,5 @@ CL.layout = (() => {
   $('#editDone').onclick = () => edit(false);
   $('#editReset').onclick = resetAll;
 
-  return { apply, kbShown, toggleKb, mkbShown, toggleMkb };
+  return { apply, kbShown, toggleKb };
 })();

@@ -520,8 +520,107 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
     }
   };
   const LEVEL_NAMES = { beginner: 'Beginner', easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+  const LEVEL_KEYS = Object.keys(LEVEL_NAMES);
+  const RAND_MODES = ['off', 'lang', 'all'];
+  const RAND_LABELS = { off: 'Shuffle: off', lang: 'Shuffle: lang', all: 'Shuffle: all' };
+  const randMode = () => RAND_LABELS[CL.prefs.codeRand] ? CL.prefs.codeRand : 'off';
   const level = () => LEVEL_NAMES[CL.prefs.level] ? CL.prefs.level : 'medium';
   const snippetsFor = f => level() === 'medium' || !LEVELS[f.lang] ? f.snippets : LEVELS[f.lang][level()] || f.snippets;
+
+  /* ---------- Dynamic code randomizer (procedural templates + Academy pool) ---------- */
+  const R_NAMES = ['Ada', 'Nova', 'Kai', 'Zara', 'Milo', 'Tess', 'Ryo', 'Maya', 'Sora', 'Linus', 'Grace', 'Kenji'];
+  const R_VARS = ['score', 'total', 'limit', 'bonus', 'speed', 'count', 'level', 'delta', 'quota', 'rank'];
+  const R_FNS = ['compute', 'filterTop', 'clampVal', 'summarize', 'evaluate', 'rankItems', 'scaleUp', 'nextStep'];
+  const R_ITEMS = ['alpha', 'pulse', 'vector', 'spark', 'matrix', 'signal', 'orbit', 'cipher'];
+  const R_COLORS = ['#00f0ff', '#ccff00', '#ff9900', '#ff2a55', '#4fd18b', '#8a7ff0', '#3b82f6'];
+  const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick2 = arr => {
+    const a = CL.pick(arr);
+    let b = CL.pick(arr);
+    while (b === a) b = CL.pick(arr);
+    return [a, b];
+  };
+
+  function genDynamic(lang, lvl) {
+    const [n1, n2] = pick2(R_NAMES);
+    const [v1, v2] = pick2(R_VARS);
+    const fn = CL.pick(R_FNS);
+    const [it1, it2] = pick2(R_ITEMS);
+    const col = CL.pick(R_COLORS);
+    const a = ri(3, 19), b = ri(20, 95), step = ri(2, 9);
+    const simple = lvl === 'beginner' || lvl === 'easy';
+
+    switch (lang) {
+      case 'html':
+        return simple
+          ? `<section class="${it1}">\n    <h2>${n1} Dashboard</h2>\n    <p>${v1}: ${b}</p>\n    <button type="button">${it2}</button>\n</section>`
+          : `<article id="${it1}" data-rank="${a}">\n    <header>\n        <h3>${n1} // ${it2}</h3>\n        <span>${b} WPM</span>\n    </header>\n    <ul>\n        <li><a href="/${it1}">${n1}</a></li>\n        <li><a href="/${it2}">${n2}</a></li>\n    </ul>\n</article>`;
+      case 'css':
+        return simple
+          ? `.${it1} {\n    color: ${col};\n    padding: ${a}px ${a * 2}px;\n    border-radius: ${step}px;\n}`
+          : `.${it1} {\n    display: grid;\n    grid-template-columns: repeat(${ri(2, 4)}, 1fr);\n    gap: ${a}px;\n    background: #11131a;\n    border: 1px solid ${col};\n}\n\n.${it1}:hover {\n    transform: translateY(-${step}px);\n}`;
+      case 'js':
+        return simple
+          ? `const ${v1} = ${a};\nconst ${v2} = ${b};\nconst result = (${v1} + ${v2}) * ${step};\nconsole.log("${n1}:", result);`
+          : `function ${fn}(items, min = ${a}) {\n    return items\n        .filter(x => x.${v1} >= min)\n        .map(x => x.${v1} + ${step})\n        .reduce((sum, n) => sum + n, 0);\n}\n\nconsole.log(${fn}([{ ${v1}: ${b} }, { ${v1}: ${a} }]));`;
+      case 'php':
+        return simple
+          ? `<?php\n$${v1} = ${a};\n$${v2} = ${b};\necho "${n1}: " . ($${v1} + $${v2});`
+          : `<?php\nfunction ${fn}(array $list, int $min = ${a}): int {\n    $${v1} = 0;\n    foreach ($list as $val) {\n        if ($val >= $min) $${v1} += $val;\n    }\n    return $${v1};\n}\n\necho ${fn}([${a}, ${b}, ${a + step}]);`;
+      case 'py':
+        return simple
+          ? `${v1} = ${a}\n${v2} = ${b}\nfor i in range(${step}):\n    ${v1} += i\nprint(f"${n1}: {${v1} + ${v2}}")`
+          : `def ${fn}(values, floor=${a}):\n    picked = [v * ${step} for v in values if v >= floor]\n    return sum(picked) / len(picked) if picked else 0\n\nscores = [${a}, ${b}, ${b + step}, ${a + 2}]\nprint(f"${n1}: {${fn}(scores):.1f}")`;
+      case 'java':
+        return simple
+          ? `int ${v1} = ${a};\nint ${v2} = ${b};\nint sum = ${v1} + ${v2} * ${step};\nSystem.out.println("${n1}: " + sum);`
+          : `public class Main {\n    static int ${fn}(int[] nums, int min) {\n        int ${v1} = 0;\n        for (int n : nums) {\n            if (n >= min) ${v1} += n;\n        }\n        return ${v1};\n    }\n\n    public static void main(String[] args) {\n        System.out.println(${fn}(new int[]{${a}, ${b}, ${step}}, ${a}));\n    }\n}`;
+      case 'cs':
+        return simple
+          ? `int ${v1} = ${a};\nint ${v2} = ${b};\nConsole.WriteLine($"${n1}: {${v1} + ${v2}}");`
+          : `using System;\n\nclass Program\n{\n    static int ${fn}(int[] data, int min = ${a})\n    {\n        int ${v1} = 0;\n        foreach (var n in data)\n            if (n >= min) ${v1} += n;\n        return ${v1};\n    }\n\n    static void Main() => Console.WriteLine(${fn}(new[] { ${a}, ${b}, ${step} }));\n}`;
+      case 'c':
+        return simple
+          ? `int ${v1} = ${a};\nint ${v2} = ${b};\nint out = (${v1} + ${v2}) * ${step};\nprintf("%d\\n", out);`
+          : `#include <stdio.h>\n\nint ${fn}(const int *arr, int len) {\n    int ${v1} = 0;\n    for (int i = 0; i < len; i++) {\n        if (arr[i] >= ${a}) ${v1} += arr[i];\n    }\n    return ${v1};\n}\n\nint main(void) {\n    int nums[3] = {${a}, ${b}, ${step}};\n    printf("%d\\n", ${fn}(nums, 3));\n    return 0;\n}`;
+      case 'cpp':
+        return simple
+          ? `int ${v1} = ${a};\nint ${v2} = ${b};\nstd::cout << "${n1}: " << (${v1} + ${v2}) << "\\n";`
+          : `#include <vector>\n#include <iostream>\n\nint ${fn}(const std::vector<int>& xs) {\n    int ${v1} = 0;\n    for (int x : xs) {\n        if (x >= ${a}) ${v1} += x;\n    }\n    return ${v1};\n}\n\nint main() {\n    std::cout << ${fn}({${a}, ${b}, ${a + step}});\n}`;
+      case 'swift':
+        return simple
+          ? `let ${v1} = ${a}\nvar ${v2} = ${b}\n${v2} += ${v1} * ${step}\nprint("${n1}: \\(${v2})")`
+          : `func ${fn}(_ values: [Int], min: Int = ${a}) -> Int {\n    return values.filter { $0 >= min }.reduce(0, +)\n}\n\nlet ${v1} = [${a}, ${b}, ${step}, ${b + a}]\nprint("${n1}: \\(${fn}(${v1}))")`;
+      case 'ts':
+        return simple
+          ? `const ${v1}: number = ${a};\nconst ${v2}: string = "${n1}";\nconsole.log(\`\${${v2}} => \${${v1} * ${step}}\`);`
+          : `interface Entry {\n    name: string;\n    ${v1}: number;\n}\n\nexport function ${fn}(rows: Entry[], min = ${a}): Entry[] {\n    return rows\n        .filter(r => r.${v1} >= min)\n        .sort((x, y) => y.${v1} - x.${v1});\n}\n\nconst top = ${fn}([{ name: "${n1}", ${v1}: ${b} }, { name: "${n2}", ${v1}: ${a} }]);`;
+      case 'rs':
+        return simple
+          ? `let ${v1}: i32 = ${a};\nlet mut ${v2}: i32 = ${b};\n${v2} += ${v1} * ${step};\nprintln!("${n1}: {}", ${v2});`
+          : `fn ${fn}(nums: &[i32], min: i32) -> i32 {\n    nums.iter()\n        .copied()\n        .filter(|&n| n >= min)\n        .map(|n| n + ${step})\n        .sum()\n}\n\nfn main() {\n    let data = [${a}, ${b}, ${step}, ${a + b}];\n    println!("${n1}: {}", ${fn}(&data, ${a}));\n}`;
+      default:
+        return `const ${v1} = ${a + b};`;
+    }
+  }
+
+  function sylSnippets(lang, lvl) {
+    const track = CL.syl && CL.syl[lang];
+    if (!track || !track.S) return [];
+    const allow = { beginner: new Set(['B']), easy: new Set(['B', 'I']), medium: new Set(['I', 'A']), hard: new Set(['A', 'P', 'C']) }[lvl];
+    const all = [], matched = [];
+    track.S.forEach(([, d, items]) => {
+      items.forEach(([, , code]) => {
+        if (!code) return;
+        const nLines = code.split('\n').length;
+        all.push(code);
+        if (allow && allow.has(d) && (lvl !== 'beginner' || nLines <= 6) && (lvl !== 'easy' || nLines <= 10)) {
+          matched.push(code);
+        }
+      });
+    });
+    return matched.length ? matched : all;
+  }
 
   /* the saved file was once an index into [cpp, py, ts, js, rs]; it is now the language key */
   const OLD_ORDER = ['cpp', 'py', 'ts', 'js', 'rs'];
@@ -688,7 +787,57 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
 
   /* ---------- typing state ---------- */
   let file, text, cls, spans, lineOf, colOf, lines, status, pos, started, last, lastOk, total, good, streak, done, indented, caret, finalWpm, mapFrame;
-  const which = {};
+  let customText = null, isRandomRun = false;
+  const which = {}, recent = [];
+
+  function syncRandUI() {
+    const rm = randMode(), btn = $('#btnShuffle');
+    if (btn) {
+      btn.textContent = RAND_LABELS[rm];
+      btn.classList.toggle('on', rm !== 'off');
+    }
+    const nextBtn = $('#btnSnippet');
+    if (nextBtn) {
+      if (acad()) nextBtn.textContent = rm !== 'off' ? 'Random lesson >>' : 'Next lesson >>';
+      else nextBtn.textContent = rm !== 'off' ? 'Next random' : 'Next snippet';
+    }
+  }
+
+  function pickRandom(scope = 'all', keepLevel = false) {
+    let f = FILES[fileIdx()];
+    let lvl = level();
+    if (scope === 'all') {
+      const otherFiles = FILES.filter(x => x.lang !== f.lang);
+      f = CL.pick(otherFiles.length ? otherFiles : FILES);
+      if (!keepLevel) lvl = CL.pick(LEVEL_KEYS);
+      CL.prefs.flang = f.lang;
+      CL.prefs.level = lvl;
+      CL.savePrefs();
+    } else if (!keepLevel) {
+      lvl = level();
+    }
+    const base = lvl === 'medium' || !LEVELS[f.lang] ? f.snippets : LEVELS[f.lang][lvl] || f.snippets;
+    const pool = [...base, ...sylSnippets(f.lang, lvl)];
+    for (let i = 0; i < 4; i++) pool.push(genDynamic(f.lang, lvl));
+    const fresh = pool.filter(s => s !== text && !recent.includes(s));
+    const chosen = CL.pick(fresh.length ? fresh : pool);
+    recent.push(chosen);
+    if (recent.length > 10) recent.shift();
+    customText = chosen;
+    isRandomRun = true;
+    load();
+    CL.toast && CL.toast(`Random // ${f.label} · ${LEVEL_NAMES[lvl]}`);
+  }
+
+  function randomize() {
+    const scope = randMode() === 'lang' ? 'lang' : 'all';
+    if (acad()) {
+      CL.acad.random(scope);
+      load();
+      return;
+    }
+    pickRandom(scope);
+  }
 
   const bestOf = lang => {
     const b = CL.store.get('bests', {});
@@ -720,11 +869,15 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
   }
 
   function load() {
-    if (acad()) { file = CL.acad.file(); text = CL.acad.text(); }
+    if (acad()) { file = CL.acad.file(); text = CL.acad.text(); customText = null; isRandomRun = false; }
     else {
       file = FILES[fileIdx()];
-      const list = snippetsFor(file);
-      text = list[(which[slot()] || 0) % list.length];
+      if (customText !== null) {
+        text = customText;
+      } else {
+        const list = snippetsFor(file);
+        text = list[(which[slot()] || 0) % list.length];
+      }
     }
     cls = highlight(text, file.lang);
     status = new Array(text.length).fill('');
@@ -765,11 +918,16 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
     CL.lang.tag($('#crumbs'), file.lang, [...file.path, file.name].join('  ›  '), 14);
     CL.lang.tag($('#sbLang'), file.lang, `${file.label} · ${LEVEL_NAMES[level()]}`, 14);
     if (!acad()) {
-      const n = snippetsFor(file).length;
-      $('#sbHint').textContent = `Esc restarts · snippet ${((which[slot()] || 0) % n) + 1}/${n}`;
+      const rm = randMode(), n = snippetsFor(file).length;
+      $('#sbHint').textContent = rm !== 'off'
+        ? `Esc restarts · ${RAND_LABELS[rm]}`
+        : isRandomRun
+          ? 'Esc restarts · randomized'
+          : `Esc restarts · snippet ${((which[slot()] || 0) % n) + 1}/${n}`;
     }
     [...$('#ideLevel').children].forEach(b => b.classList.toggle('on', b.dataset.v === level()));
     $('#btnIndent').textContent = `Auto-indent: ${CL.prefs.autoIndent ? 'on' : 'off'}`;
+    syncRandUI();
     update();
     CL.acad && CL.acad.sync();
   }
@@ -925,23 +1083,39 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
     const panel = $('#codeDone');
     panel.textContent = '';
     const left = status.filter(s => s === 'no').length;
-    const btn = CL.el('button', 'primary', 'Next snippet (Enter)');
+    const btn = CL.el('button', 'primary', randMode() !== 'off' ? 'Next random (Enter)' : 'Next snippet (Enter)');
     btn.onclick = nextSnippet;
+    const rbtn = CL.el('button', 'chip', 'Randomize');
+    rbtn.onclick = randomize;
+    const actions = CL.el('div', 'done-actions');
+    actions.append(btn, rbtn);
     const mark = CL.lang.logo(file.lang, 48);
     mark.classList.add('done-logo');
     panel.append(
       mark,
       CL.el('b', '', `${finalWpm} WPM`),
       CL.el('div', '', `${accuracy()}% accuracy · ${seconds}s · ${left} uncorrected · ${isBest ? 'new best' : 'best ' + bests[id]} for ${file.label} ${LEVEL_NAMES[level()]}`),
-      btn
+      actions
     );
     panel.hidden = false;
     langBar();
   }
 
   function nextSnippet() {
-    if (acad()) CL.acad.next();
-    else which[slot()] = ((which[slot()] || 0) + 1) % snippetsFor(file).length;
+    const rm = randMode();
+    if (acad()) {
+      if (rm !== 'off') CL.acad.random(rm);
+      else CL.acad.next();
+      load();
+      return;
+    }
+    if (rm !== 'off') {
+      pickRandom(rm);
+      return;
+    }
+    customText = null;
+    isRandomRun = false;
+    which[slot()] = ((which[slot()] || 0) + 1) % snippetsFor(file).length;
     load();
   }
 
@@ -952,7 +1126,12 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
         const b = e.target.closest('button');
         if (!b) return;
         if (acad()) CL.acad.jump(b.dataset.l);
-        else { CL.prefs.flang = b.dataset.l; CL.savePrefs(); load(); }
+        else {
+          CL.prefs.flang = b.dataset.l;
+          CL.savePrefs();
+          if (randMode() !== 'off') pickRandom('lang', true);
+          else { customText = null; isRandomRun = false; load(); }
+        }
       };
       const lv = $('#ideLevel');
       Object.keys(LEVEL_NAMES).forEach(v => lv.appendChild(CL.el('button', '', LEVEL_NAMES[v])).dataset.v = v);
@@ -961,10 +1140,26 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
         if (!b) return;
         CL.prefs.level = b.dataset.v;
         CL.savePrefs();
-        load();
+        if (randMode() !== 'off') pickRandom('lang', true);
+        else { customText = null; isRandomRun = false; load(); }
       };
+      $('#btnShuffle').onclick = () => {
+        const next = RAND_MODES[(RAND_MODES.indexOf(randMode()) + 1) % RAND_MODES.length];
+        CL.prefs.codeRand = next;
+        CL.savePrefs();
+        syncRandUI();
+        if (next !== 'off') randomize();
+        else {
+          customText = null;
+          isRandomRun = false;
+          load();
+          CL.toast && CL.toast('Shuffle off // sequential order');
+        }
+      };
+      $('#btnRand').onclick = randomize;
       $('#btnSnippet').onclick = nextSnippet;
       $('#btnIndent').onclick = () => { CL.prefs.autoIndent = !CL.prefs.autoIndent; CL.savePrefs(); load(); };
+      syncRandUI();
     },
     enter() { load(); ticker = setInterval(() => { if (started && !done) statusLive(); }, 300); },
     leave() { clearInterval(ticker); },
@@ -984,6 +1179,7 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
     },
     resize() { update(); },
     reload: load,
+    randomize,
     highlight,
     live() { return { wpm: wpm(), acc: accuracy(), third: streak, label: 'streak' }; }
   };
