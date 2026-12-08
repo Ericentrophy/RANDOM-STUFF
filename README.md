@@ -8,6 +8,7 @@ Open `index.html` in a browser. No server, install or backend is needed.
 |---|---|
 | `js/core.js` | storage, per-key statistics, audio, word list |
 | `js/keyboard.js` | on-screen keyboard, finger guides, heatmap |
+| `js/mkeyboard.js` | built-in zero-latency tappable mobile keyboard (QWERTY, numbers, symbols, code strip) |
 | `js/fx.js` | combo counter, heat gauge, tiers, hit-marker |
 | `js/typer.js` | word-stream typing engine and caret |
 | `js/practice.js` | Classic Test (with results chart) and Adaptive Practice |
@@ -18,8 +19,11 @@ Open `index.html` in a browser. No server, install or backend is needed.
 | `js/syllabus2.js` | Academy tracks for Java, C# and Swift (same row format, plus `@m` to wrap lines in a `main` method) |
 | `js/academy.js` | Academy UI: syllabus explorer + filter, intel banner, Try It panel, XP ranks, symbol stats |
 | `js/rain.js` | Word Rain |
-| `js/layout.js` | Layout panel: interface, text and keyboard zoom; keyboard, explorer and output-pane placement; drag splitters |
-| `js/app.js` | mode switching, input capture, sizing |
+| `js/layout.js` | Layout panel: interface, text and keyboard zoom; keyboard visibility & placement; explorer and output-pane placement; drag splitters; backup/restore |
+| `js/offline.js` | Offline mode (Service Worker registration), PWA install prompt, offline status badge, local progress export/import |
+| `js/app.js` | mode switching, PC & mobile touch input capture, `visualViewport` soft-keyboard sync, sizing |
+| `sw.js` | Offline-first Service Worker caching the full app shell and fonts |
+| `manifest.webmanifest` | Web App Manifest for installing on PC (Chrome/Edge) and Mobile (Android/iOS) |
 
 ## Rules the app uses
 - **Academy:** a module counts as cleared only when typed with zero uncorrected errors. Each module unlocks after the previous one. Progress and per-symbol accuracy save in `localStorage` (`caretline.acad2`, `caretline.syms`).

@@ -8,7 +8,17 @@ CL.rain = (() => {
   let tracers = [];
   const best = () => CL.store.get('rain', {})[CL.prefs.rainSet] || 0;
   const mult = () => Math.min(5, 1 + Math.floor(combo / 4));
-  const fontSize = () => CL.clamp(H / 17, 14, 21) * (CL.prefs.zText || 1);
+  const fontSize = () => CL.clamp(Math.min(H / 17, W / 18), 12, 21) * (CL.prefs.zText || 1);
+
+  function syncControls() {
+    const pBtn = $('#btnRainPause');
+    if (pBtn) {
+      pBtn.hidden = state !== 'playing' && state !== 'paused';
+      pBtn.textContent = state === 'paused' ? 'Resume' : 'Pause';
+    }
+    const mb = $('#mbPause');
+    if (mb) mb.textContent = state === 'playing' ? 'Pause' : state === 'paused' ? 'Resume' : 'Start';
+  }
 
   function reset() {
     items = [];
@@ -39,7 +49,11 @@ CL.rain = (() => {
     o.appendChild(CL.el('h2', '', title));
     lines.forEach(l => o.appendChild(CL.el('p', '', l)));
     const b = CL.el('button', 'primary', button);
-    b.onclick = () => state === 'paused' ? resume() : start();
+    b.onclick = () => {
+      if (state === 'paused') resume(); else start();
+      const app = $('#app');
+      if (CL.focusTouch && app && app.dataset.mkb !== '1' && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) CL.focusTouch();
+    };
     o.appendChild(b);
   }
 
@@ -48,6 +62,7 @@ CL.rain = (() => {
     reset();
     overlay('Word Rain', ['Type a falling word to lock on and destroy it.', 'Three shields. Four clean words raise the multiplier, up to ×5.', 'Esc releases a lock or pauses.'], 'Start (Enter or Space)');
     CL.kb.setNext(null);
+    syncControls();
     draw();
   }
 
@@ -55,6 +70,7 @@ CL.rain = (() => {
     reset();
     state = 'playing';
     overlay(null);
+    syncControls();
     run();
   }
 
@@ -62,13 +78,22 @@ CL.rain = (() => {
     if (state !== 'playing') return;
     state = 'paused';
     overlay('Paused', ['The words are holding still.'], 'Resume (Enter or Space)');
+    syncControls();
   }
 
   function resume() {
     state = 'playing';
     overlay(null);
     lastOk = false;
+    syncControls();
     run();
+  }
+
+  function togglePause() {
+    if (state === 'playing') pause();
+    else if (state === 'paused') resume();
+    else start();
+    return state;
   }
 
   function over() {
@@ -80,6 +105,7 @@ CL.rain = (() => {
     CL.saveKeys();
     overlay(isBest ? 'New high score' : 'Shields down', [`Score ${score} · level ${level} · ${destroyed} destroyed`, `Best ${table[CL.prefs.rainSet] || 0}`], 'Play again (Enter)');
     CL.kb.setNext(null);
+    syncControls();
   }
 
   function pickText() {
@@ -254,7 +280,10 @@ CL.rain = (() => {
     locked = target;
     target.typed++;
     const o = CL.kb.origin(ch), fr = $('#rainField').getBoundingClientRect();
-    if (o) tracers.push({ x1: (o.x - fr.left) / (CL.prefs.zUi || 1), y1: (o.y - fr.top) / (CL.prefs.zUi || 1), x2: target.x + target.width / 2, y2: screenY(target.y), life: 0.14 });
+    const z = innerWidth > 768 ? (CL.prefs.zUi || 1) : 1;
+    const tx = o ? (o.x - fr.left) / z : W / 2;
+    const ty = o ? (o.y - fr.top) / z : H - 4;
+    tracers.push({ x1: tx, y1: ty, x2: target.x + target.width / 2, y2: screenY(target.y), life: 0.14 });
     if (target.typed >= target.text.length) {
       score += target.text.length * 10 * mult();
       combo++;
@@ -277,12 +306,12 @@ CL.rain = (() => {
   }
 
   function resize() {
-    const box = $('#rainField'), dpr = (window.devicePixelRatio || 1) * (CL.prefs.zUi || 1);
+    const box = $('#rainField'), z = innerWidth > 768 ? (CL.prefs.zUi || 1) : 1, dpr = (window.devicePixelRatio || 1) * z;
     W = box.clientWidth;
     H = box.clientHeight;
     if (!W || !H) return;
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.font = `500 ${fontSize()}px "JetBrains Mono", monospace`;
     items.forEach(i => { i.width = g.measureText(i.text).width; i.x = Math.min(i.x, Math.max(0, W - i.width - 14)); });
@@ -304,11 +333,14 @@ CL.rain = (() => {
         mark();
         ready();
       };
+      const pBtn = $('#btnRainPause');
+      if (pBtn) pBtn.onclick = togglePause;
       mark();
     },
     enter() { resize(); ready(); },
-    leave() { state = 'ready'; cancelAnimationFrame(frame); },
+    leave() { state = 'ready'; cancelAnimationFrame(frame); syncControls(); },
     pause,
+    togglePause,
     resize,
     key(k) {
       if (state === 'playing') {

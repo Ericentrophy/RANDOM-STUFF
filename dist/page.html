@@ -1,6 +1,14 @@
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#090A0F">
+<meta name="description" content="Caretline Typing Lab — offline-ready typing trainer optimized for PC and mobile.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Caretline">
 <title>Caretline Typing Lab</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@500;600;700&display=swap">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzExMTUyMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwOTBBMEYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImFjY2VudCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjQ0NGRjAwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzlCRTAwMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSI5NiIgZmlsbD0idXJsKCNiZykiLz4KICA8cG9seWdvbiBwb2ludHM9IjQ4LDQ4IDQyMCw0OCA0NjQsOTIgNDY0LDQ2NCA5Miw0NjQgNDgsNDIwIiBmaWxsPSJub25lIiBzdHJva2U9IiMyMzI3MzQiIHN0cm9rZS13aWR0aD0iMTAiLz4KICA8cGF0aCBkPSJNMTA0IDE0OCBIMTUyIFYxNzQgSDEyOCBWMzM4IEgxNTIgVjM2NCBIMTA0IFoiIGZpbGw9IiMwMEYwRkYiLz4KICA8cGF0aCBkPSJNNDA4IDE0OCBIMzYwIFYxNzQgSDM4NCBWMzM4IEgzNjAgVjM2NCBINDA4IFoiIGZpbGw9IiMwMEYwRkYiLz4KICA8cG9seWdvbiBwb2ludHM9IjIxNCwxMjYgMjcwLDE1NCAyNzAsMzg2IDIxNCwzODYiIGZpbGw9InVybCgjYWNjZW50KSIvPgogIDxyZWN0IHg9IjI5NCIgeT0iMzQ2IiB3aWR0aD0iNTQiIGhlaWdodD0iNDAiIGZpbGw9IiNFOEVCRjIiIG9wYWNpdHk9IjAuOSIvPgo8L3N2Zz4K">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@500;600;700&display=swap"></noscript>
 <style>
 /* Layout: nav / flexible arena / keyboard pinned at the bottom; one screen, no page scroll */
 :root{
@@ -163,7 +171,7 @@ kbd{font:12px var(--mono);background:var(--panel2);border-radius:4px;padding:1px
 
 #focusHint{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:var(--accent);color:var(--bg);font-weight:600;border-radius:999px;padding:9px 20px;z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.4)}
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 6px);transform:translateX(-50%);background:var(--panel2);border:1px solid var(--accent);border-radius:8px;padding:8px 16px;z-index:30;white-space:nowrap}
-#trap{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0;resize:none;font-size:16px}
+#trap{position:fixed;left:0;top:35%;width:48px;height:24px;opacity:.01;border:0;padding:0;margin:0;resize:none;background:transparent;color:transparent;caret-color:transparent;font-size:16px;line-height:24px;pointer-events:none;z-index:0}
 
 @media (max-width:900px){.results{grid-template-columns:minmax(0,1fr)}.live{margin-left:0}.legend{display:none}}
 @media (max-width:620px){
@@ -473,20 +481,437 @@ body{font:500 15px/1.35 var(--ui);letter-spacing:.02em}
 .ide[data-m="acad"] #acadTab{display:none}
 .ide[data-m="acad"] .ide-tabs>.ide-btn:first-of-type{margin-left:auto}
 @media (max-width:620px){
-  .ide-tabs{flex-wrap:wrap;row-gap:3px;padding-block:4px}
-  #ideLevel{flex-wrap:nowrap}
+  .ide-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-block:4px}
+  .ide-tabs::-webkit-scrollbar{display:none}
+  #ideLevel{flex-wrap:nowrap;flex:none}
   #ideLevel button{padding-inline:7px}
-  .ide-tabs .ide-btn{padding:3px 7px}
+  .ide-tabs .ide-btn{padding:4px 8px;flex:none}
+}
+
+/* ===== Offline mode, PC performance & responsive PC/Mobile optimization ===== */
+:root{
+  --ui:"Rajdhani","Bahnschrift","DIN Alternate",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono","Cascadia Code","Fira Code",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --vvh:100dvh;
+}
+html,body{height:100%;height:100dvh;margin:0;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+button,a,input,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#app::before{will-change:opacity;contain:strict}
+body.is-hidden #app::before{animation-play-state:paused}
+
+/* Flex shell adapts seamlessly to soft keyboard height, hidden keyboard, and mobile action bar */
+#app{
+  height:100%;
+  height:var(--vvh,100dvh);
+  display:flex;
+  flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+#nav{flex:none;order:1}
+#arena{flex:1 1 0;min-height:0;order:2}
+#mobileBar{flex:none;order:3}
+#mKeyboard{flex:none;order:4}
+#board{flex:none;order:5}
+
+#app[data-kb="top"] #board{order:2;border-top:0;border-bottom:1px solid var(--line)}
+#app[data-kb="top"] #arena{order:3}
+#app[data-kb="top"] #mobileBar{order:4}
+#app[data-kb="top"] #mKeyboard{order:5}
+#app[data-kb-show="0"] #board,
+#app[data-kbd-open="1"] #board,
+#app[data-sys-kbd="1"] #board{display:none}
+
+/* Subtle tactical dark scrollbars for PC browsers */
+::-webkit-scrollbar{width:7px;height:7px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--line)}
+::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+
+/* Brand wrap, offline status badge, install button & mobile tools button */
+.brand-wrap{display:flex;align-items:center;gap:8px;min-width:0}
+.net-badge{
+  font:700 9px/1 var(--mono);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  padding:3px 7px;
+  white-space:nowrap;
+  clip-path:polygon(0 0,calc(100% - 4px) 0,100% 4px,100% 100%,4px 100%,0 calc(100% - 4px));
+}
+.net-badge.is-ready{
+  color:var(--ok);
+  border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);
+  background:color-mix(in srgb,var(--ok) 9%,transparent);
+}
+.net-badge.is-off{
+  color:#090A0F;
+  background:var(--accent);
+  border:1px solid var(--accent);
+}
+#btnInstall{border-left-color:var(--cyan);color:var(--cyan)}
+#btnInstall:hover{background:color-mix(in srgb,var(--cyan) 14%,var(--panel));color:var(--fg)}
+#btnKbToggle.off{opacity:.68}
+#btnMenu{display:none}
+
+/* Mobile Explorer drawer backdrop */
+#acadBackdrop{display:none}
+
+/* Layout panel backup controls */
+.lp-sep{height:1px;background:var(--line);margin:10px 0}
+.lp-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lp-ios{margin:8px 0 0;padding:6px 8px;background:var(--panel2);border-left:2px solid var(--cyan);font:500 11px/1.4 var(--ui);color:var(--dim)}
+
+/* Mobile quick-action bar (hidden on desktop mouse+keyboard) */
+#mobileBar{
+  display:none;
+  align-items:center;
+  gap:6px;
+  padding:6px 0;
+  border-top:1px solid var(--line);
+  background:var(--bg);
+  z-index:4;
+}
+.mb-btn{
+  flex:1 1 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  min-height:36px;
+  padding:6px 10px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:var(--fg);
+  font:700 12px/1 var(--ui);
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  clip-path:var(--cut);
+  white-space:nowrap;
+  cursor:pointer;
+  user-select:none;
+}
+.mb-btn:active{transform:translateY(1px);background:var(--panel2)}
+.mb-btn.mb-pri{background:var(--accent);color:var(--bg);border-color:var(--accent);flex:1.4 1 auto}
+.mb-btn.on{border-color:var(--cyan);color:var(--cyan)}
+.mb-code,.mb-rain{display:none}
+#app[data-mode="code"] .mb-code{display:inline-flex;align-items:center;justify-content:center}
+#app[data-mode="rain"] .mb-rain{display:inline-flex;align-items:center;justify-content:center}
+
+/* Typing surface touch affordance & context-aware hints */
+.typebox,.code-scroll,.rain-field{cursor:text}
+.code-scroll,#acadTree,#tryBody,.results{-webkit-overflow-scrolling:touch}
+.hint-touch{display:none}
+#toast{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);max-width:calc(100vw - 24px);white-space:normal;text-align:center;pointer-events:none}
+
+/* Wide desktop monitors: give IDE, typing box and results comfortable room */
+@media (min-width:1400px){
+  .ide{width:min(1320px,100%)}
+  .results{width:min(1220px,100%)}
+  .typebox,.progress{width:min(1040px,100%)}
+}
+
+/* Compact desktop & tablet split-screen */
+@media (max-width:1120px){
+  #nav{gap:6px 12px}
+  .heat{min-width:105px}
+  .heat span{min-width:0}
+  .live{gap:8px}
+  .live div{padding:2px 9px 3px}
+  .live dd{font-size:21px}
+}
+
+/* Tablet & mobile Explorer backdrop */
+@media (max-width:900px){
+  .results{align-content:start}
+  .ide[data-m="acad"][data-tree="1"] #acadBackdrop{
+    display:block;
+    position:absolute;
+    inset:0;
+    background:rgba(4,6,10,.6);
+    z-index:4;
+  }
+}
+
+/* Built-in mobile touch keyboard (hidden on desktop, active by default on mobile/touch) */
+#mKeyboard{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  padding:5px 0 4px;
+  background:var(--bg);
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:none;
+  width:100%;
+  max-width:680px;
+  margin-inline:auto;
+  z-index:4;
+}
+.mk-strip{
+  display:none;
+  gap:4px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  padding-bottom:2px;
+  touch-action:pan-x;
+}
+.mk-strip::-webkit-scrollbar{display:none}
+#app[data-mode="code"] .mk-strip{display:flex}
+.mk-rows{display:flex;flex-direction:column;gap:5px}
+.mk-row{display:flex;gap:4px;width:100%}
+.mk-pad{padding-inline:4.5%}
+.mk{
+  flex:1 1 0;
+  min-width:0;
+  height:42px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:5px;
+  font:600 16px/1 var(--mono);
+  color:var(--fg);
+  background:color-mix(in srgb,var(--zone,var(--key)) 14%,var(--key));
+  border:1px solid color-mix(in srgb,var(--zone,var(--line)) 42%,var(--line));
+  border-bottom:3px solid color-mix(in srgb,var(--zone,var(--line)) 55%,#000);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  transition:transform .04s,background-color .08s,box-shadow .1s;
+}
+#mKeyboard[data-ks="solid"] .mk:not(.mk-fn):not(.mk-sp){
+  background:color-mix(in srgb,var(--zone,var(--key)) 28%,var(--key));
+  border-color:color-mix(in srgb,var(--zone,var(--line)) 58%,var(--line));
+}
+.mk.mk-sym{
+  flex:none;
+  min-width:34px;
+  height:31px;
+  padding:0 9px;
+  font-size:13px;
+  touch-action:pan-x;
+}
+.mk.mk-fn{
+  background:var(--panel);
+  border-color:var(--line);
+  border-bottom-color:#05060a;
+  color:var(--dim);
+  font:700 12px/1 var(--ui);
+  letter-spacing:.06em;
+}
+.mk.mk-fn.on{background:var(--cyan);color:#090A0F;border-color:var(--cyan)}
+.mk.mk-sp{font:700 11px/1 var(--ui);letter-spacing:.16em;color:var(--dim)}
+.mk.mk-ent{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.mk.next{
+  background:var(--accent)!important;
+  border-color:var(--accent)!important;
+  border-bottom-color:#7f9a00!important;
+  color:#090A0F!important;
+  font-weight:700;
+  box-shadow:0 0 0 1px var(--accent),0 0 14px color-mix(in srgb,var(--accent) 65%,transparent);
+  z-index:2;
+}
+.mk.hit{background:var(--cyan)!important;border-color:var(--cyan)!important;color:#001417!important;transform:translateY(2px)}
+.mk.miss{background:var(--err)!important;border-color:var(--err)!important;color:#fff!important;transform:translateY(2px)}
+.mk.pressed{transform:translateY(2px);border-bottom-width:1px}
+
+/* Coarse-pointer devices (phones & tablets): reveal mobile quick-action bar & built-in keyboard */
+@media (pointer:coarse),(max-width:768px){
+  #mobileBar{display:flex;padding:4px 0}
+  .mb-btn{min-height:31px;padding:4px 8px;font-size:11px}
+  #app[data-mkb="1"]:not([data-kbd-open="1"]):not([data-sys-kbd="1"]) #mKeyboard{display:flex}
+  .hint{font-size:11px}
+  .hint-pc{display:none}
+  .hint-touch{display:inline}
+  #toast{top:calc(env(safe-area-inset-top,0px) + 118px);bottom:auto;font-size:12px;padding:6px 12px}
+}
+@media (max-height:700px) and (max-width:768px){
+  .mk{height:38px;font-size:15px}
+  .mk.mk-sym{height:28px;font-size:12px}
+}
+@media (max-height:500px) and (pointer:coarse){
+  #mKeyboard{gap:3px;padding:3px 0}
+  .mk-rows{gap:3px}
+  .mk{height:30px;font-size:13px}
+  .mk.mk-sym{height:25px;font-size:11px}
+}
+
+/* Mobile layout (phones & narrow portrait screens) */
+@media (max-width:768px){
+  #app{
+    padding-left:max(10px,env(safe-area-inset-left,0px));
+    padding-right:max(10px,env(safe-area-inset-right,0px));
+  }
+  #nav{
+    position:relative;
+    gap:6px 8px;
+    padding-block:6px;
+    align-items:center;
+  }
+  #nav.tools-open{z-index:26}
+  .brand-wrap{order:1;display:flex;align-items:center;gap:6px}
+  .brand{display:flex;font-size:15px;letter-spacing:.16em}
+  .brand-caret{width:4px;height:15px}
+  .heat{display:none}
+  #btnMenu{display:inline-flex;align-items:center;order:2;margin-left:auto;min-height:30px;padding:4px 10px}
+  #nav.tools-open #btnMenu{background:var(--accent);color:var(--bg);border-left-color:var(--accent)}
+
+  /* Collapsible mobile tools sheet */
+  .tools{
+    display:none;
+    position:absolute;
+    top:calc(100% + 4px);
+    right:0;
+    z-index:26;
+    width:min(320px,100%);
+    flex-wrap:wrap;
+    gap:6px;
+    padding:10px;
+    background:var(--panel);
+    border:1px solid var(--accent);
+    box-shadow:0 12px 32px rgba(0,0,0,.72);
+  }
+  #nav.tools-open .tools{display:flex}
+  .tools .chip{flex:1 1 auto;text-align:center;min-height:34px;padding:6px 10px}
+  #btnEdit{display:none}
+
+  /* Single-line mode tabs */
+  #modes{
+    order:3;
+    flex:1 0 100%;
+    flex-wrap:nowrap;
+    gap:4px;
+  }
+  #modes button{
+    flex:1 1 0;
+    min-height:32px;
+    padding:5px 6px;
+    font-size:12px;
+    letter-spacing:.07em;
+    text-align:center;
+    white-space:nowrap;
+  }
+
+  /* Compact 4-column telemetry row */
+  .live{
+    order:4;
+    flex:1 0 100%;
+    margin:0;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:5px;
+  }
+  .live div{
+    padding:2px 6px;
+    justify-content:space-between;
+    gap:4px;
+  }
+  .live div::before,.live div::after{display:none}
+  .live dt{font-size:9px;letter-spacing:.08em}
+  .live dt::before{content:""}
+  .live dd{font-size:16px;min-width:0}
+
+  /* Views & typing surfaces */
+  .view{padding-block:6px;gap:5px}
+  .toolbar{gap:5px}
+  .toolbar .seg.small button,.toolbar .chip{min-height:28px;padding:4px 8px}
+  .typebox{
+    padding-inline:14px;
+    font-size:calc(clamp(18px,5.2vw,24px) * var(--tz,1));
+    height:5.1em;
+  }
+  .progress{height:20px;font-size:16px}
+
+  /* Adaptive letter meters: single smooth horizontal strip */
+  .meters{
+    flex-wrap:nowrap;
+    justify-content:flex-start;
+    overflow-x:auto;
+    scrollbar-width:none;
+    padding-bottom:2px;
+    gap:4px;
+  }
+  .meters::-webkit-scrollbar{display:none}
+  .meter{flex:none;width:24px}
+
+  /* Results layout on small screens */
+  .results{gap:10px;padding-bottom:12px}
+  .fig.hero b{font-size:48px}
+  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+  /* Code Typer IDE mobile ergonomics */
+  .ide{border-radius:0}
+  .ide-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 6px;gap:4px}
+  .ide-tabs::-webkit-scrollbar{display:none}
+  .ide-tabs>*{flex:none}
+  .crumbs{padding:3px 10px;font-size:10px;text-overflow:ellipsis}
+  #brief{display:block;padding:5px 10px;font-size:12.5px;line-height:1.35;max-height:none;overflow:visible}
+  #brief b{margin-right:6px}
+  .code{font-size:calc(clamp(13px,3.6vw,16px) * var(--tz,1))}
+  .ln{width:34px;padding-right:8px}
+  .statusbar{gap:6px;padding-left:8px;font-size:10px}
+  #sbLang{display:none}
+  #sbLive{padding:4px 9px}
+
+  /* Word Rain mobile HUD */
+  .rain-hud{gap:4px 10px;font-size:11px}
+  .rain-hud b{font-size:13px}
+
+  /* Layout panel centered sheet on mobile */
+  #layoutPanel{
+    left:10px;
+    right:10px;
+    width:auto;
+    top:calc(env(safe-area-inset-top,0px) + 46px);
+    max-height:calc(var(--vvh,100dvh) - 62px);
+  }
+
+  /* Soft keyboard open: maximize vertical space for typing */
+  #app[data-kbd-open="1"] .brand-wrap,
+  #app[data-kbd-open="1"] #btnMenu,
+  #app[data-kbd-open="1"] #modes,
+  #app[data-kbd-open="1"] .hint,
+  #app[data-kbd-open="1"] .meters,
+  #app[data-kbd-open="1"] #view-adaptive .toolbar,
+  #app[data-kbd-open="1"] #classicBar{
+    display:none;
+  }
+  #app[data-kbd-open="1"] #nav{padding-block:3px;gap:4px}
+  #app[data-kbd-open="1"] .view{padding-block:4px;gap:4px}
+  #app[data-kbd-open="1"] #mobileBar{padding:4px 0}
+  #app[data-kbd-open="1"] .mb-btn{min-height:32px;font-size:11px}
+  #app[data-kbd-open="1"] #brief{max-height:2.8em}
+}
+
+@media (max-width:520px){
+  .m-sub{display:none}
+  .net-badge{font-size:8px;padding:2px 5px}
+}
+
+/* Landscape mobile phones (short viewport height) */
+@media (max-height:500px) and (pointer:coarse){
+  #nav{padding-block:3px}
+  .brand-wrap,.heat{display:none}
+  .view{padding-block:3px;gap:3px}
+  .typebox{height:3.4em}
+  #mobileBar{padding:3px 0}
+  .mb-btn{min-height:30px;font-size:11px}
 }
 </style>
+<script>window.__CL_STANDALONE__=true;</script>
 <div id="app">
   <header id="nav">
-    <div class="brand"><span class="brand-caret"></span>caretline</div>
+    <div class="brand-wrap">
+      <div class="brand"><span class="brand-caret"></span>caretline</div>
+      <span class="net-badge" id="netBadge" hidden></span>
+    </div>
     <nav class="seg" id="modes" aria-label="Mode">
-      <button data-mode="classic">Classic Test</button>
-      <button data-mode="adaptive">Adaptive Practice</button>
-      <button data-mode="code">Code Typer</button>
-      <button data-mode="rain">Word Rain</button>
+      <button data-mode="classic">Classic<span class="m-sub"> Test</span></button>
+      <button data-mode="adaptive">Adaptive<span class="m-sub"> Practice</span></button>
+      <button data-mode="code">Code<span class="m-sub"> Typer</span></button>
+      <button data-mode="rain"><span class="m-sub">Word </span>Rain</button>
     </nav>
     <dl class="live">
       <div><dt>wpm</dt><dd id="lvWpm">0</dd></div>
@@ -495,7 +920,10 @@ body{font:500 15px/1.35 var(--ui);letter-spacing:.02em}
       <div><dt>combo</dt><dd id="lvCombo">0</dd></div>
     </dl>
     <div class="heat" title="Heat gauge: 1x, 2x at 10, 4x at 30, OVERDRIVE at 60 clean keys"><span id="heatLbl">1x</span><div><i id="heatFill"></i></div></div>
-    <div class="tools">
+    <button class="chip" id="btnMenu" aria-expanded="false" aria-controls="navTools">Tools</button>
+    <div class="tools" id="navTools">
+      <button class="chip" id="btnInstall" hidden>Install</button>
+      <button class="chip" id="btnKbToggle">Keyboard</button>
       <button class="chip" id="btnEdit">Drag &amp; size</button>
       <button class="chip" id="btnLayout">Layout</button>
       <button class="chip" id="btnTheme"></button>
@@ -514,7 +942,7 @@ body{font:500 15px/1.35 var(--ui);letter-spacing:.02em}
       <div class="stage" id="classicStage">
         <div class="progress" id="classicProgress"></div>
         <div class="typebox" id="classicBox"></div>
-        <p class="hint"><kbd>Tab</kbd> or <kbd>Esc</kbd> restarts</p>
+        <p class="hint"><span class="hint-pc"><kbd>Tab</kbd> or <kbd>Esc</kbd> restarts</span><span class="hint-touch">Tap the keys below to type</span></p>
       </div>
       <div class="results" id="results" hidden></div>
     </section>
@@ -547,6 +975,7 @@ body{font:500 15px/1.35 var(--ui);letter-spacing:.02em}
         <div class="langbar" id="langBar" aria-label="Language"></div>
         <div class="ide-main">
           <aside id="acadSide"><div id="acadTotal"></div><input id="acadFind" type="search" placeholder="FILTER // search topics" autocomplete="off" spellcheck="false" aria-label="Filter syllabus"><div id="acadTree"></div></aside>
+          <div id="acadBackdrop" aria-hidden="true"></div>
           <div class="activity" aria-hidden="true">
             <svg viewBox="0 0 24 24" class="on"><path d="M7 3h8l4 4v11H7z M5 7v14h10"/></svg>
             <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>
@@ -582,6 +1011,7 @@ body{font:500 15px/1.35 var(--ui);letter-spacing:.02em}
         <span>combo <b id="rCombo">0</b> <em id="rMult">×1</em></span>
         <span>shields <b id="rLives"></b></span>
         <div class="seg small" id="rainSet"><button data-v="words">words</button><button data-v="code">code tokens</button></div>
+        <button class="chip" id="btnRainPause" hidden>Pause</button>
       </div>
       <div class="rain-field" id="rainField">
         <canvas id="rainCanvas"></canvas>
@@ -589,6 +1019,16 @@ body{font:500 15px/1.35 var(--ui);letter-spacing:.02em}
       </div>
     </section>
   </main>
+
+  <div id="mobileBar" aria-label="Touch typing controls">
+    <button class="mb-btn" id="mbRestart" type="button">↻ Restart</button>
+    <button class="mb-btn mb-code" id="mbTab" type="button">⇥ Tab</button>
+    <button class="mb-btn mb-rain" id="mbPause" type="button">⏸ Pause</button>
+    <label class="mb-btn" id="mbType" for="trap">Sys Kbd</label>
+    <button class="mb-btn mb-pri" id="mbKb" type="button">Hide Kbd</button>
+  </div>
+
+  <div id="mKeyboard" aria-label="On-screen touch keyboard"></div>
 
   <footer id="board">
     <div class="board-bar">
@@ -598,14 +1038,14 @@ body{font:500 15px/1.35 var(--ui);letter-spacing:.02em}
       <button class="chip" id="btnHeat"></button>
       <button class="chip" id="btnHands"></button>
     </div>
-    <div id="keyboard"></div>
+    <div id="keyboard" aria-hidden="true"></div>
   </footer>
 </div>
 <button id="focusHint" hidden>Click here to start typing</button>
 <div id="toast" role="status" hidden></div>
 <div id="editLayer" hidden><div id="editBar"><span>Drag a tab to move · drag a corner to resize or zoom · double-click a tab to reset it · Esc to finish</span><button class="chip" id="editReset">Reset all</button><button class="chip" id="editDone">Done</button></div></div>
 <div id="layoutPanel" hidden><h3>LAYOUT // ZOOM &amp; PLACEMENT</h3></div>
-<textarea id="trap" aria-label="Typing input" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+<textarea id="trap" rows="1" aria-label="Typing input" inputmode="text" enterkeyhint="enter" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" data-gramm="false" data-lt-active="false"></textarea>
 
 <script>
 const CL = window.CL = {};
@@ -634,7 +1074,8 @@ CL.store = {
 CL.prefs = Object.assign({
   skin: 'volt', sound: true, heat: false, hands: true, mode: 'classic',
   kind: 'time', time: 30, count: 25, punct: false, nums: false,
-  target: 35, unlocked: 26, autoIndent: true, file: 0, rainSet: 'words', profile: 'tactile', level: 'medium'
+  target: 35, unlocked: 26, autoIndent: true, file: 0, rainSet: 'words', profile: 'tactile', level: 'medium',
+  kbShow: 'auto', mkbShow: true
 }, CL.store.get('prefs', {}));
 CL.savePrefs = () => CL.store.set('prefs', CL.prefs);
 CL.prefs.unlocked = 26; // open access: every letter is available
@@ -931,6 +1372,7 @@ CL.kb = (() => {
       hint.append('Next ', CL.el('b', '', name), ` · ${FINGERS[k.finger]}${shiftNote}`);
     }
     if (!animating) { animating = true; requestAnimationFrame(animate); }
+    CL.mkb && CL.mkb.setNext(ch);
   }
 
   function point(i, [x, y], zone) {
@@ -943,6 +1385,7 @@ CL.kb = (() => {
 
   const timers = {};
   function flash(ch, ok) {
+    CL.mkb && CL.mkb.flash(ch, ok);
     const hit = lookup(ch);
     if (!hit) return;
     const k = keyEls[hit[0]];
@@ -975,6 +1418,7 @@ CL.kb = (() => {
     root.classList.toggle('heat', CL.prefs.heat);
     root.dataset.ks = CL.prefs.kstyle;
     CL.$('.hands', root).style.display = CL.prefs.hands ? '' : 'none';
+    CL.mkb && CL.mkb.applyPrefs();
   }
 
   /* Record one typed character against the expected one: stats, flash, sound */
@@ -986,13 +1430,338 @@ CL.kb = (() => {
   }
 
   function origin(ch) {
+    const mo = CL.mkb && CL.mkb.origin(ch);
+    if (mo) return mo;
     const h = lookup(ch);
     if (!h || !keyEls[h[0]]) return null;
     const r = keyEls[h[0]].getBoundingClientRect();
+    if (!r.width || !r.height) return null;
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   }
 
   return { mount, setNext, flash, stroke, refreshHeat, applyPrefs, lookup, origin };
+})();
+</script>
+<script>
+/* Built-in zero-latency tappable on-screen keyboard for mobile & tablet users */
+CL.mkb = (() => {
+  const $ = CL.$;
+  const CODE_STRIP = ['Tab', '<', '>', '/', '(', ')', '{', '}', ';', '=', '"', "'", ':', '_', '-', '[', ']', '!', '$', '#'];
+
+  const LAYERS = {
+    abc: [
+      ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+      ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'],
+      [{ act: 'shift', lbl: '⇧', w: 1.45 }, 'z', 'x', 'c', 'v', 'b', 'n', 'm', { act: 'bksp', lbl: '⌫', w: 1.45 }],
+      [{ act: 'layer', to: 'num', lbl: '123', w: 1.4 }, ',', { k: ' ', lbl: 'SPACE', w: 4.4, cls: 'mk-sp' }, '.', { act: 'enter', lbl: '⏎', w: 1.6, cls: 'mk-ent' }]
+    ],
+    num: [
+      ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'],
+      ['-', '/', ':', ';', '(', ')', '$', '&', '@', '"'],
+      [{ act: 'layer', to: 'sym', lbl: '#+=', w: 1.45 }, '.', ',', '?', '!', "'", '_', '=', { act: 'bksp', lbl: '⌫', w: 1.45 }],
+      [{ act: 'layer', to: 'abc', lbl: 'ABC', w: 1.4 }, '<', { k: ' ', lbl: 'SPACE', w: 4.4, cls: 'mk-sp' }, '>', { act: 'enter', lbl: '⏎', w: 1.6, cls: 'mk-ent' }]
+    ],
+    sym: [
+      ['[', ']', '{', '}', '#', '%', '^', '*', '+', '='],
+      ['_', '\\', '|', '~', '<', '>', '`', '!', '?', "'"],
+      [{ act: 'layer', to: 'num', lbl: '123', w: 1.45 }, '(', ')', ';', ':', '/', '"', '$', { act: 'bksp', lbl: '⌫', w: 1.45 }],
+      [{ act: 'layer', to: 'abc', lbl: 'ABC', w: 1.4 }, ',', { k: ' ', lbl: 'SPACE', w: 4.4, cls: 'mk-sp' }, '.', { act: 'enter', lbl: '⏎', w: 1.6, cls: 'mk-ent' }]
+    ]
+  };
+
+  // Finger zone palette matching desktop keyboard for optional colour cues
+  const ZONE_MAP = {
+    '1':0,'q':0,'a':0,'z':0,'`':0,'~':0,'!':0,
+    '2':1,'w':1,'s':1,'x':1,'@':1,
+    '3':2,'e':2,'d':2,'c':2,'#':2,
+    '4':3,'5':3,'r':3,'t':3,'f':3,'g':3,'v':3,'b':3,'$':3,'%':3,
+    ' ':4,
+    '6':5,'7':5,'y':5,'u':5,'h':5,'j':5,'n':5,'m':5,'^':5,'&':5,
+    '8':6,'i':6,'k':6,',':6,'<':6,'*':6,
+    '9':7,'o':7,'l':7,'.':7,'>':7,'(':7,
+    '0':8,'p':8,';':8,':':8,'/':8,'?':8,'-':8,'_':8,'=':8,'+':8,'[':8,']':8,'{':8,'}':8,'\\':8,'|':8,"'":8,'"':8,')':8
+  };
+  const ZONE = ['#e06c9f', '#e8925a', '#d9bd4e', '#63b96b', '#8b93a7', '#3fb7b0', '#4f9be8', '#8a7ff0', '#c071d6'];
+
+  let host, stripEl, rowsEl;
+  let layer = 'abc';
+  let shift = 0; // 0 = off, 1 = once, 2 = caps lock
+  let lastShiftTap = 0;
+  let expected = null;
+  let keyNodes = new Map();
+  let actNodes = {};
+  let bkspDelay = null, bkspRepeat = null;
+  const flashTimers = new Map();
+
+  const layerHas = (name, ch) => {
+    const lo = ch.toLowerCase();
+    return LAYERS[name].some(row => row.some(item => {
+      const k = typeof item === 'string' ? item : item.k;
+      return k === ch || (name === 'abc' && k === lo);
+    }));
+  };
+
+  function clearBksp() {
+    clearTimeout(bkspDelay);
+    clearInterval(bkspRepeat);
+    bkspDelay = bkspRepeat = null;
+  }
+
+  function makeKey(item) {
+    const b = CL.el('button', 'mk');
+    b.type = 'button';
+    b.tabIndex = -1;
+    if (typeof item === 'string') {
+      const isLetter = layer === 'abc' && /^[a-z]$/.test(item);
+      const out = isLetter && shift ? item.toUpperCase() : item;
+      b.textContent = out;
+      b.dataset.k = out;
+      const z = ZONE_MAP[item.toLowerCase()];
+      if (z !== undefined) b.style.setProperty('--zone', ZONE[z]);
+      keyNodes.set(out, b);
+      if (isLetter) keyNodes.set(item, b);
+    } else {
+      if (item.w) b.style.flex = `${item.w} 1 0`;
+      if (item.cls) b.classList.add(item.cls);
+      if (item.k !== undefined) {
+        b.textContent = item.lbl || item.k;
+        b.dataset.k = item.k;
+        const z = ZONE_MAP[item.k];
+        if (z !== undefined) b.style.setProperty('--zone', ZONE[z]);
+        keyNodes.set(item.k, b);
+      } else {
+        b.classList.add('mk-fn');
+        b.dataset.act = item.act;
+        if (item.to) b.dataset.to = item.to;
+        b.textContent = item.act === 'shift' && shift === 2 ? '⇪' : item.lbl;
+        if (item.act === 'shift') b.classList.toggle('on', shift > 0);
+        if (item.act === 'layer') actNodes['layer-' + item.to] = b;
+        else actNodes[item.act] = b;
+      }
+    }
+    return b;
+  }
+
+  function buildStrip() {
+    stripEl.textContent = '';
+    CODE_STRIP.forEach(sym => {
+      const b = CL.el('button', 'mk mk-sym', sym === 'Tab' ? '⇥ Tab' : sym);
+      b.type = 'button';
+      b.tabIndex = -1;
+      if (sym === 'Tab') b.dataset.act = 'tab';
+      else b.dataset.k = sym;
+      const z = ZONE_MAP[sym];
+      if (z !== undefined) b.style.setProperty('--zone', ZONE[z]);
+      stripEl.appendChild(b);
+    });
+  }
+
+  function render() {
+    if (!rowsEl) return;
+    keyNodes.clear();
+    actNodes = {};
+    rowsEl.textContent = '';
+    LAYERS[layer].forEach((row, idx) => {
+      const r = CL.el('div', 'mk-row' + (layer === 'abc' && idx === 1 ? ' mk-pad' : ''));
+      row.forEach(item => r.appendChild(makeKey(item)));
+      rowsEl.appendChild(r);
+    });
+    paintNext();
+    applyPrefs();
+  }
+
+  function paintNext() {
+    if (!host) return;
+    host.querySelectorAll('.mk.next').forEach(el => el.classList.remove('next'));
+    if (!expected) return;
+
+    // Highlight matching key in the quick code symbol strip if visible
+    if (stripEl && getComputedStyle(stripEl).display !== 'none') {
+      const stripMatch = [...stripEl.children].find(b =>
+        (expected === '\t' && b.dataset.act === 'tab') || b.dataset.k === expected
+      );
+      if (stripMatch) {
+        stripMatch.classList.add('next');
+        stripMatch.scrollIntoView({ block: 'nearest', inline: 'center' });
+        return;
+      }
+    }
+
+    if (expected === '\n' || expected === 'Enter') {
+      actNodes.enter && actNodes.enter.classList.add('next');
+      return;
+    }
+    if (expected === '\t' || expected === 'Tab') {
+      return;
+    }
+    if (expected === 'Backspace') {
+      actNodes.bksp && actNodes.bksp.classList.add('next');
+      return;
+    }
+
+    const isUpper = /^[A-Z]$/.test(expected);
+    const isLower = /^[a-z]$/.test(expected);
+    if (layer === 'abc' && (isUpper || isLower)) {
+      const btn = keyNodes.get(expected) || keyNodes.get(expected.toLowerCase());
+      if (btn) btn.classList.add('next');
+      if (isUpper && !shift && actNodes.shift) actNodes.shift.classList.add('next');
+      if (isLower && shift && actNodes.shift) actNodes.shift.classList.add('next');
+      return;
+    }
+
+    const direct = keyNodes.get(expected);
+    if (direct) {
+      direct.classList.add('next');
+      return;
+    }
+
+    // Guide the user to the layer that contains the expected character
+    if ((isUpper || isLower) && actNodes['layer-abc']) {
+      actNodes['layer-abc'].classList.add('next');
+    } else if (layerHas('num', expected) && actNodes['layer-num']) {
+      actNodes['layer-num'].classList.add('next');
+    } else if (layerHas('sym', expected) && actNodes['layer-sym']) {
+      actNodes['layer-sym'].classList.add('next');
+    } else if (layer === 'abc' && actNodes['layer-num']) {
+      actNodes['layer-num'].classList.add('next');
+    }
+  }
+
+  function flash(ch, ok) {
+    if (!host || !host.offsetParent) return;
+    let el = null;
+    if (ch === 'Backspace') el = actNodes.bksp;
+    else if (ch === 'Enter' || ch === '\n') el = actNodes.enter;
+    else el = keyNodes.get(ch) || keyNodes.get(ch && ch.toLowerCase ? ch.toLowerCase() : ch);
+    if (!el && stripEl) el = [...stripEl.children].find(b => b.dataset.k === ch);
+    if (!el) return;
+    clearTimeout(flashTimers.get(el));
+    el.classList.remove('hit', 'miss');
+    void el.offsetWidth;
+    el.classList.add(ok ? 'hit' : 'miss');
+    flashTimers.set(el, setTimeout(() => el.classList.remove('hit', 'miss'), ok ? 120 : 240));
+  }
+
+  function trigger(btn) {
+    const act = btn.dataset.act;
+    if (act === 'layer') {
+      layer = btn.dataset.to;
+      shift = 0;
+      render();
+      return;
+    }
+    if (act === 'shift') {
+      const now = performance.now();
+      if (shift === 1 && now - lastShiftTap < 360) shift = 2;
+      else shift = shift ? 0 : 1;
+      lastShiftTap = now;
+      render();
+      return;
+    }
+    if (act === 'bksp') {
+      CL.feed && CL.feed('Backspace');
+      clearBksp();
+      bkspDelay = setTimeout(() => {
+        bkspRepeat = setInterval(() => CL.feed && CL.feed('Backspace'), 55);
+      }, 360);
+      return;
+    }
+    if (act === 'enter') {
+      CL.feed && CL.feed('Enter');
+      return;
+    }
+    if (act === 'tab') {
+      CL.feed && CL.feed('Tab');
+      return;
+    }
+    const k = btn.dataset.k;
+    if (k !== undefined) {
+      CL.feed && CL.feed(k);
+      if (shift === 1 && layer === 'abc' && /^[A-Za-z]$/.test(k)) {
+        shift = 0;
+        render();
+      }
+    }
+  }
+
+  function origin(ch) {
+    if (!host || !host.offsetParent) return null;
+    let el = keyNodes.get(ch) || keyNodes.get(ch && ch.toLowerCase ? ch.toLowerCase() : ch);
+    if (!el && stripEl) el = [...stripEl.children].find(b => b.dataset.k === ch);
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+
+  function applyPrefs() {
+    if (!host) return;
+    host.dataset.ks = CL.prefs.kstyle || 'solid';
+  }
+
+  function mount(el) {
+    host = el;
+    if (!host) return;
+    stripEl = CL.el('div', 'mk-strip');
+    rowsEl = CL.el('div', 'mk-rows');
+    host.append(stripEl, rowsEl);
+    buildStrip();
+    render();
+
+    // Zero-latency typing on pointerdown (no 300ms delay, supports fast thumb rolls & multi-touch)
+    const activePointers = new Map();
+    const release = id => {
+      const entry = activePointers.get(id);
+      if (entry) {
+        const el = entry.sym ? entry.btn : entry;
+        el.classList.remove('pressed');
+        if (el.dataset.act === 'bksp') clearBksp();
+        activePointers.delete(id);
+      }
+    };
+
+    host.addEventListener('pointerdown', e => {
+      const btn = e.target.closest('.mk');
+      if (!btn) return;
+      // Allow horizontal swiping on the code symbol strip without firing on drag
+      if (btn.classList.contains('mk-sym')) {
+        activePointers.set(e.pointerId, { btn, x: e.clientX, y: e.clientY, sym: true });
+        btn.classList.add('pressed');
+        return;
+      }
+      e.preventDefault();
+      btn.classList.add('pressed');
+      activePointers.set(e.pointerId, btn);
+      trigger(btn);
+    });
+
+    host.addEventListener('pointerup', e => {
+      const entry = activePointers.get(e.pointerId);
+      if (entry && entry.sym) {
+        entry.btn.classList.remove('pressed');
+        activePointers.delete(e.pointerId);
+        if (Math.hypot(e.clientX - entry.x, e.clientY - entry.y) < 12) trigger(entry.btn);
+        return;
+      }
+      release(e.pointerId);
+    });
+    host.addEventListener('pointercancel', e => {
+      const entry = activePointers.get(e.pointerId);
+      if (entry && entry.sym) { entry.btn.classList.remove('pressed'); activePointers.delete(e.pointerId); return; }
+      release(e.pointerId);
+    });
+    window.addEventListener('pointerup', e => release(e.pointerId));
+    window.addEventListener('blur', clearBksp);
+  }
+
+  return {
+    mount,
+    setNext(ch) { expected = ch; paintNext(); },
+    flash,
+    origin,
+    applyPrefs,
+    reset() { layer = 'abc'; shift = 0; clearBksp(); render(); }
+  };
 })();
 </script>
 <script>
@@ -1408,6 +2177,7 @@ CL.classic = (() => {
       tip.style.left = CL.clamp(x(s.t) / W * r.width - 80, 4, Math.max(4, r.width - tip.offsetWidth)) + 'px';
       tip.style.top = '30px';
     };
+    svg.onpointerdown = svg.onpointermove;
     svg.onpointerleave = () => { tip.hidden = true; cross.setAttribute('visibility', 'hidden'); };
 
     const table = CL.el('div', 'tablewrap');
@@ -2446,26 +3216,31 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
     mapFrame = requestAnimationFrame(minimap);
   }
 
+  let colorCache = {}, colorSkin = '';
   function minimap() {
     const c = $('#minimap');
-    const w = c.clientWidth, h = c.clientHeight, dpr = (window.devicePixelRatio || 1) * (CL.prefs.zUi || 1);
+    const w = c.clientWidth, h = c.clientHeight;
     if (!w || !h) return;
-    c.width = w * dpr;
-    c.height = h * dpr;
+    const dpr = (window.devicePixelRatio || 1) * (innerWidth > 768 ? (CL.prefs.zUi || 1) : 1);
+    const tw = Math.round(w * dpr), th = Math.round(h * dpr);
+    if (c.width !== tw || c.height !== th) { c.width = tw; c.height = th; }
     const g = c.getContext('2d');
-    g.scale(dpr, dpr);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+    const skin = document.documentElement.dataset.skin || '';
+    if (skin !== colorSkin) { colorCache = {}; colorSkin = skin; }
     const row = Math.min(5, h / lines.length);
-    const colors = {};
     g.fillStyle = 'rgba(255,255,255,0.1)';
     g.fillRect(0, (pos >= text.length ? lines.length - 1 : lineOf[pos]) * row + 4, w, row);
     for (let i = 0; i < text.length; i++) {
       if (text[i] === ' ' || text[i] === '\n') continue;
       const key = cls[i];
-      if (!colors[key]) colors[key] = getComputedStyle(spans[i]).color;
-      g.fillStyle = status[i] === 'no' ? '#ff6b6b' : colors[key];
+      if (!colorCache[key]) colorCache[key] = getComputedStyle(spans[i]).color;
+      g.fillStyle = status[i] === 'no' ? '#ff6b6b' : colorCache[key];
       g.globalAlpha = i < pos ? 1 : 0.35;
       g.fillRect(6 + colOf[i] * 1.2, lineOf[i] * row + 4, 1.1, Math.max(1, row * 0.6));
     }
+    g.globalAlpha = 1;
   }
 
   const elapsed = () => started ? (performance.now() - started) / 1000 : 0;
@@ -3588,7 +4363,8 @@ CL.acad = (() => {
 
   function layout() {
     const ide = $('#ide');
-    const tree = P.atree === undefined ? innerWidth > 900 : P.atree, out = P.atry !== false;
+    const tree = P.atree === undefined ? innerWidth > 900 : P.atree;
+    const out = P.atry === undefined ? innerWidth > 760 : P.atry !== false;
     ide.dataset.tree = tree ? 1 : 0;
     ide.dataset.try = out ? 1 : 0;
     $('#btnTree').textContent = `Explorer: ${tree ? 'on' : 'off'}`;
@@ -3646,6 +4422,10 @@ CL.acad = (() => {
     CL.store.set('syms', syms);
     CL.saveKeys();
     showOut(c);
+    if (innerWidth <= 760 && P.atry === undefined) {
+      $('#ide').dataset.try = 1;
+      $('#btnTry').textContent = 'Output: on';
+    }
     tree();
     if (rank() !== was) CL.toast(`RANK UP // ${rank()}`);
     const tag = fresh ? `[✓] CLEARED${big ? ' · ' + DIFF[c.d] + ' BADGE' : ''} · +${gain} XP` : w > before ? 'new best' : `best ${before}`;
@@ -3667,7 +4447,9 @@ CL.acad = (() => {
     CL.code.reload();
   };
   $('#btnTree').onclick = () => { P.atree = !(P.atree === undefined ? innerWidth > 900 : P.atree); CL.savePrefs(); layout(); };
-  $('#btnTry').onclick = () => { P.atry = P.atry === false; CL.savePrefs(); layout(); };
+  $('#btnTry').onclick = () => { const curOut = P.atry === undefined ? innerWidth > 760 : P.atry !== false; P.atry = !curOut; CL.savePrefs(); layout(); };
+  const backdrop = $('#acadBackdrop');
+  if (backdrop) backdrop.onclick = () => { P.atree = false; CL.savePrefs(); layout(); };
   const find = $('#acadFind');
   find.oninput = tree;
   find.onkeydown = e => {
@@ -3690,7 +4472,17 @@ CL.rain = (() => {
   let tracers = [];
   const best = () => CL.store.get('rain', {})[CL.prefs.rainSet] || 0;
   const mult = () => Math.min(5, 1 + Math.floor(combo / 4));
-  const fontSize = () => CL.clamp(H / 17, 14, 21) * (CL.prefs.zText || 1);
+  const fontSize = () => CL.clamp(Math.min(H / 17, W / 18), 12, 21) * (CL.prefs.zText || 1);
+
+  function syncControls() {
+    const pBtn = $('#btnRainPause');
+    if (pBtn) {
+      pBtn.hidden = state !== 'playing' && state !== 'paused';
+      pBtn.textContent = state === 'paused' ? 'Resume' : 'Pause';
+    }
+    const mb = $('#mbPause');
+    if (mb) mb.textContent = state === 'playing' ? 'Pause' : state === 'paused' ? 'Resume' : 'Start';
+  }
 
   function reset() {
     items = [];
@@ -3721,7 +4513,11 @@ CL.rain = (() => {
     o.appendChild(CL.el('h2', '', title));
     lines.forEach(l => o.appendChild(CL.el('p', '', l)));
     const b = CL.el('button', 'primary', button);
-    b.onclick = () => state === 'paused' ? resume() : start();
+    b.onclick = () => {
+      if (state === 'paused') resume(); else start();
+      const app = $('#app');
+      if (CL.focusTouch && app && app.dataset.mkb !== '1' && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) CL.focusTouch();
+    };
     o.appendChild(b);
   }
 
@@ -3730,6 +4526,7 @@ CL.rain = (() => {
     reset();
     overlay('Word Rain', ['Type a falling word to lock on and destroy it.', 'Three shields. Four clean words raise the multiplier, up to ×5.', 'Esc releases a lock or pauses.'], 'Start (Enter or Space)');
     CL.kb.setNext(null);
+    syncControls();
     draw();
   }
 
@@ -3737,6 +4534,7 @@ CL.rain = (() => {
     reset();
     state = 'playing';
     overlay(null);
+    syncControls();
     run();
   }
 
@@ -3744,13 +4542,22 @@ CL.rain = (() => {
     if (state !== 'playing') return;
     state = 'paused';
     overlay('Paused', ['The words are holding still.'], 'Resume (Enter or Space)');
+    syncControls();
   }
 
   function resume() {
     state = 'playing';
     overlay(null);
     lastOk = false;
+    syncControls();
     run();
+  }
+
+  function togglePause() {
+    if (state === 'playing') pause();
+    else if (state === 'paused') resume();
+    else start();
+    return state;
   }
 
   function over() {
@@ -3762,6 +4569,7 @@ CL.rain = (() => {
     CL.saveKeys();
     overlay(isBest ? 'New high score' : 'Shields down', [`Score ${score} · level ${level} · ${destroyed} destroyed`, `Best ${table[CL.prefs.rainSet] || 0}`], 'Play again (Enter)');
     CL.kb.setNext(null);
+    syncControls();
   }
 
   function pickText() {
@@ -3936,7 +4744,10 @@ CL.rain = (() => {
     locked = target;
     target.typed++;
     const o = CL.kb.origin(ch), fr = $('#rainField').getBoundingClientRect();
-    if (o) tracers.push({ x1: (o.x - fr.left) / (CL.prefs.zUi || 1), y1: (o.y - fr.top) / (CL.prefs.zUi || 1), x2: target.x + target.width / 2, y2: screenY(target.y), life: 0.14 });
+    const z = innerWidth > 768 ? (CL.prefs.zUi || 1) : 1;
+    const tx = o ? (o.x - fr.left) / z : W / 2;
+    const ty = o ? (o.y - fr.top) / z : H - 4;
+    tracers.push({ x1: tx, y1: ty, x2: target.x + target.width / 2, y2: screenY(target.y), life: 0.14 });
     if (target.typed >= target.text.length) {
       score += target.text.length * 10 * mult();
       combo++;
@@ -3959,12 +4770,12 @@ CL.rain = (() => {
   }
 
   function resize() {
-    const box = $('#rainField'), dpr = (window.devicePixelRatio || 1) * (CL.prefs.zUi || 1);
+    const box = $('#rainField'), z = innerWidth > 768 ? (CL.prefs.zUi || 1) : 1, dpr = (window.devicePixelRatio || 1) * z;
     W = box.clientWidth;
     H = box.clientHeight;
     if (!W || !H) return;
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.font = `500 ${fontSize()}px "JetBrains Mono", monospace`;
     items.forEach(i => { i.width = g.measureText(i.text).width; i.x = Math.min(i.x, Math.max(0, W - i.width - 14)); });
@@ -3986,11 +4797,14 @@ CL.rain = (() => {
         mark();
         ready();
       };
+      const pBtn = $('#btnRainPause');
+      if (pBtn) pBtn.onclick = togglePause;
       mark();
     },
     enter() { resize(); ready(); },
-    leave() { state = 'ready'; cancelAnimationFrame(frame); },
+    leave() { state = 'ready'; cancelAnimationFrame(frame); syncControls(); },
     pause,
+    togglePause,
     resize,
     key(k) {
       if (state === 'playing') {
@@ -4017,20 +4831,59 @@ CL.rain = (() => {
 /* Layout panel: zoom and placement for the whole app. Everything is a saved preference; nothing gates anything. */
 CL.layout = (() => {
   const $ = CL.$, P = CL.prefs, root = document.documentElement;
-  const KEYS = ['zUi', 'zText', 'zKb', 'kbPos', 'kbAlign', 'treeSide', 'tryPos', 'treeW', 'tryW', 'tryH', 'pos', 'caret'];
+  const KEYS = ['zUi', 'zText', 'zKb', 'kbShow', 'mkbShow', 'kbPos', 'kbAlign', 'treeSide', 'tryPos', 'treeW', 'tryW', 'tryH', 'pos', 'caret'];
   const get = (k, d) => P[k] === undefined ? d : P[k];
+  const isCompact = () => innerWidth <= 768;
+  const kbShown = () => {
+    const v = get('kbShow', 'auto');
+    return v === 'auto' ? !isCompact() : v === 'show';
+  };
+  const mkbShown = () => P.mkbShow !== false;
   let frame;
 
+  function syncKbButtons() {
+    const shown = kbShown();
+    const btn = $('#btnKbToggle');
+    if (btn) {
+      btn.textContent = `Keyboard: ${shown ? 'on' : 'off'}`;
+      btn.classList.toggle('off', !shown);
+    }
+    const mShown = mkbShown();
+    const mb = $('#mbKb');
+    if (mb) {
+      mb.textContent = mShown ? 'Hide Kbd' : 'App Kbd';
+      mb.classList.toggle('mb-pri', !mShown);
+      mb.classList.toggle('on', mShown);
+    }
+  }
+
+  function toggleKb() {
+    P.kbShow = kbShown() ? 'hide' : 'show';
+    CL.savePrefs();
+    refresh.forEach(f => f());
+    apply();
+  }
+
+  function toggleMkb() {
+    P.mkbShow = !mkbShown();
+    if (P.mkbShow && document.activeElement === $('#trap')) $('#trap').blur();
+    CL.savePrefs();
+    apply();
+  }
+
   function apply() {
-    const app = $('#app'), ide = $('#ide'), z = get('zUi', 1);
+    const app = $('#app'), ide = $('#ide'), z = isCompact() ? 1 : get('zUi', 1);
     app.style.zoom = z === 1 ? '' : z;
     root.style.setProperty('--tz', get('zText', 1));
+    app.dataset.kbShow = kbShown() ? '1' : '0';
+    app.dataset.mkb = mkbShown() ? '1' : '0';
     app.dataset.kb = get('kbPos', 'bottom');
     app.dataset.ka = get('kbAlign', 'center');
     app.dataset.cm = get('caret', 'smooth');
     ide.dataset.ts = get('treeSide', 'left');
     ide.dataset.tp = get('tryPos', 'right');
     ['treeW', 'tryW', 'tryH'].forEach(k => P[k] === undefined ? root.style.removeProperty('--' + k) : root.style.setProperty('--' + k, P[k] + 'px'));
+    syncKbButtons();
     place();
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => CL.relayout && CL.relayout());
@@ -4072,6 +4925,7 @@ CL.layout = (() => {
   slider('Interface', 'zUi', 0.7, 1.5);
   slider('Typing text', 'zText', 0.7, 2);
   slider('Keyboard', 'zKb', 0.5, 1.4);
+  seg('Keyboard', 'kbShow', 'auto', [['auto', 'Auto'], ['show', 'Show'], ['hide', 'Hide']]);
   seg('Keyboard at', 'kbPos', 'bottom', [['bottom', 'Bottom'], ['top', 'Top']]);
   seg('Keyboard align', 'kbAlign', 'center', [['left', 'Left'], ['center', 'Center'], ['right', 'Right']]);
   seg('Explorer', 'treeSide', 'left', [['left', 'Left'], ['right', 'Right']]);
@@ -4080,7 +4934,38 @@ CL.layout = (() => {
   const reset = CL.el('button', 'chip', 'Reset layout');
   function resetAll() { KEYS.forEach(k => delete P[k]); CL.savePrefs(); refresh.forEach(f => f()); apply(); }
   reset.onclick = resetAll;
-  panel.append(CL.el('p', 'lp-note', 'Use Drag & size in the top bar to move and resize panels freely. Drag the edge of the explorer or output pane to resize it.'), reset);
+
+  const expBtn = CL.el('button', 'chip', 'Export backup');
+  expBtn.onclick = () => CL.offline && CL.offline.exportData();
+  const impInput = CL.el('input');
+  impInput.type = 'file';
+  impInput.accept = '.json,application/json';
+  impInput.hidden = true;
+  impInput.onchange = () => {
+    if (impInput.files && impInput.files[0] && CL.offline) CL.offline.importData(impInput.files[0]);
+    impInput.value = '';
+  };
+  const impBtn = CL.el('button', 'chip', 'Import backup');
+  impBtn.onclick = () => impInput.click();
+
+  const actions = CL.el('div', 'lp-actions');
+  actions.append(reset, expBtn, impBtn, impInput);
+  if (!window.__CL_STANDALONE__ && location.protocol !== 'file:') {
+    const dl = CL.el('a', 'chip', 'Download offline HTML');
+    dl.href = 'dist/typing-trainer.html';
+    dl.download = 'caretline-typing-lab-offline.html';
+    dl.style.textDecoration = 'none';
+    actions.append(dl);
+  }
+  panel.append(
+    CL.el('p', 'lp-note', 'On PC, use Drag & size in the top bar to move panels freely. Progress saves locally for offline use and can be exported to transfer between PC and mobile.'),
+    CL.el('div', 'lp-sep'),
+    actions
+  );
+  const isIOS = (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && !window.navigator.standalone;
+  if (isIOS) {
+    panel.appendChild(CL.el('p', 'lp-ios', 'Offline app on iOS: tap Share → Add to Home Screen for fullscreen offline launch.'));
+  }
 
   const open = () => { panel.hidden = false; refresh.forEach(f => f()); };
   const close = () => { panel.hidden = true; const a = document.activeElement; if (a && panel.contains(a)) a.blur(); };
@@ -4139,8 +5024,9 @@ CL.layout = (() => {
   ];
   const pos = () => P.pos || (P.pos = {});
   function place() {
+    const compact = isCompact();
     PANELS.forEach(p => {
-      const el = $(p.sel), v = (P.pos || {})[p.id] || [];
+      const el = $(p.sel), v = compact ? [] : ((P.pos || {})[p.id] || []);
       const s = v[4] || 1;
       el.style.transform = (v[0] || v[1] ? `translate(${v[0] || 0}px, ${v[1] || 0}px)` : '') + (s !== 1 ? ` scale(${s})` : '');
       el.style.transformOrigin = s !== 1 ? '0 0' : '';
@@ -4209,7 +5095,189 @@ CL.layout = (() => {
   $('#editDone').onclick = () => edit(false);
   $('#editReset').onclick = resetAll;
 
-  return { apply };
+  return { apply, kbShown, toggleKb, mkbShown, toggleMkb };
+})();
+</script>
+<script>
+/* Offline mode (Service Worker), PWA install prompt, network badge, and local data backup */
+CL.offline = (() => {
+  const $ = CL.$;
+  let deferredPrompt = null;
+  let swReady = false;
+  const isStandaloneFile = !!window.__CL_STANDALONE__ || location.protocol === 'file:';
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isInstalled = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const canUseSW = !isStandaloneFile && 'serviceWorker' in navigator &&
+    (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+
+  function updateStatus() {
+    const badge = $('#netBadge');
+    if (!badge) return;
+    const online = navigator.onLine !== false;
+    badge.classList.remove('is-off', 'is-ready');
+    if (!online) {
+      badge.hidden = false;
+      badge.classList.add('is-off');
+      badge.textContent = 'OFFLINE';
+      badge.title = 'Offline mode active — all typing modes and progress work locally';
+    } else if (swReady || isStandaloneFile) {
+      badge.hidden = false;
+      badge.classList.add('is-ready');
+      badge.textContent = 'OFFLINE READY';
+      badge.title = isStandaloneFile
+        ? 'Standalone offline build — no internet required'
+        : 'Cached on this device — works without internet';
+    } else {
+      badge.hidden = true;
+    }
+  }
+
+  function updateInstallBtn() {
+    const btn = $('#btnInstall');
+    if (!btn) return;
+    const installed = isInstalled();
+    btn.hidden = installed || (!deferredPrompt && !(isIOS && !isStandaloneFile));
+  }
+
+  async function promptInstall() {
+    if (!deferredPrompt) {
+      if (isIOS && !isInstalled()) {
+        CL.toast && CL.toast('iOS: tap Share → Add to Home Screen to install offline');
+      }
+      return;
+    }
+    deferredPrompt.prompt();
+    try {
+      const choice = await deferredPrompt.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        CL.toast && CL.toast('App installed for offline use');
+      }
+    } catch (e) { /* dismissed */ }
+    deferredPrompt = null;
+    updateInstallBtn();
+  }
+
+  function registerSW() {
+    if (!canUseSW) {
+      updateStatus();
+      return;
+    }
+    const hadController = !!navigator.serviceWorker.controller;
+    if (hadController) {
+      swReady = true;
+      updateStatus();
+    }
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).then(reg => {
+      if (reg.active) {
+        swReady = true;
+        updateStatus();
+      }
+      reg.addEventListener('updatefound', () => {
+        const w = reg.installing;
+        if (!w) return;
+        w.addEventListener('statechange', () => {
+          if (w.state === 'installed') {
+            swReady = true;
+            updateStatus();
+            if (hadController) {
+              CL.toast && CL.toast('Updated offline cache — reload for latest version');
+            } else {
+              CL.toast && CL.toast('Offline mode ready — works without internet');
+            }
+          }
+        });
+      });
+    }).catch(() => { /* ignore registration errors in restricted frames */ });
+
+    navigator.serviceWorker.ready.then(() => {
+      swReady = true;
+      updateStatus();
+    }).catch(() => {});
+  }
+
+  function requestPersistence() {
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persist().catch(() => {});
+    }
+  }
+
+  /* Export / import all caretline.* localStorage entries for offline backup & PC/mobile transfer */
+  function exportData() {
+    const data = {};
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('caretline.')) data[k] = localStorage.getItem(k);
+      }
+    } catch (e) {
+      CL.toast && CL.toast('Storage unavailable');
+      return;
+    }
+    const blob = new Blob([JSON.stringify({ app: 'caretline', version: 1, exportedAt: new Date().toISOString(), data }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `caretline-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    CL.toast && CL.toast('Backup exported');
+  }
+
+  function importData(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ''));
+        const bag = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+        let count = 0;
+        Object.keys(bag).forEach(k => {
+          if (k.startsWith('caretline.') && typeof bag[k] === 'string') {
+            localStorage.setItem(k, bag[k]);
+            count++;
+          }
+        });
+        if (!count) throw new Error('empty');
+        CL.toast && CL.toast(`Restored ${count} saved sets — reloading`);
+        setTimeout(() => location.reload(), 650);
+      } catch (e) {
+        CL.toast && CL.toast('Invalid Caretline backup file');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function init() {
+    updateStatus();
+    updateInstallBtn();
+
+    window.addEventListener('online', () => {
+      updateStatus();
+      CL.toast && CL.toast('Back online');
+    });
+    window.addEventListener('offline', () => {
+      updateStatus();
+      CL.toast && CL.toast('Offline mode active — progress saves locally');
+    });
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      updateInstallBtn();
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      updateInstallBtn();
+    });
+
+    const installBtn = $('#btnInstall');
+    if (installBtn) installBtn.onclick = promptInstall;
+
+    registerSW();
+    requestPersistence();
+  }
+
+  return { init, updateStatus, exportData, importData, promptInstall };
 })();
 </script>
 <script>
@@ -4219,6 +5287,7 @@ CL.layout = (() => {
   const SKINS = { volt: 'Acid Volt', amber: 'Tactical Amber' };
   const KS = { solid: 'full colour', soft: 'soft tint', heat: 'heatmap' };
   let mode = null;
+  let lastTouch = 0;
 
   let toastTimer;
   CL.toast = msg => {
@@ -4231,7 +5300,9 @@ CL.layout = (() => {
 
   function sizeKeyboard() {
     const app = $('#app');
-    const w = app.clientWidth - 32, h = app.clientHeight;
+    if (app.dataset.kbShow === '0' || app.dataset.kbdOpen === '1') return;
+    const pad = app.clientWidth <= 768 ? 20 : 32;
+    const w = Math.max(180, app.clientWidth - pad), h = app.clientHeight;
     const share = h < 640 ? 0.36 : 0.39;
     const u = Math.min(CL.clamp(CL.clamp(Math.min(w / 15, h * share / 5.55), 18, 56) * (CL.prefs.zKb || 1), 12, 90), w / 15);
     document.documentElement.style.setProperty('--u', u.toFixed(2) + 'px');
@@ -4239,13 +5310,22 @@ CL.layout = (() => {
 
   CL.relayout = () => { sizeKeyboard(); if (mode) CL[mode].resize(); };
 
-  function live() {
-    if (!mode) return;
+  const lastLive = { wpm: null, acc: null, third: null, label: null };
+  function live(force = false) {
+    if (!mode || (document.hidden && !force)) return;
     const s = CL[mode].live();
-    $('#lvWpm').textContent = s.wpm;
-    $('#lvAcc').textContent = s.acc + '%';
-    $('#lvThird').textContent = s.third;
-    $('#lvThirdLabel').textContent = s.label;
+    if (force || s.wpm !== lastLive.wpm) { $('#lvWpm').textContent = s.wpm; lastLive.wpm = s.wpm; }
+    const accStr = s.acc + '%';
+    if (force || accStr !== lastLive.acc) { $('#lvAcc').textContent = accStr; lastLive.acc = accStr; }
+    if (force || s.third !== lastLive.third) { $('#lvThird').textContent = s.third; lastLive.third = s.third; }
+    if (force || s.label !== lastLive.label) { $('#lvThirdLabel').textContent = s.label; lastLive.label = s.label; }
+  }
+
+  function closeTools() {
+    const nav = $('#nav'), btn = $('#btnMenu');
+    if (!nav || !nav.classList.contains('tools-open')) return;
+    nav.classList.remove('tools-open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
   }
 
   function go(next) {
@@ -4253,17 +5333,21 @@ CL.layout = (() => {
     if (next === mode) return;
     if (mode) CL[mode].leave();
     mode = next;
+    $('#app').dataset.mode = mode;
     MODES.forEach(m => { $('#view-' + m).hidden = m !== mode; });
     document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
     CL.prefs.mode = mode;
     CL.savePrefs();
     CL.kb.setNext(null);
     CL.fx.reset();
+    CL.mkb && CL.mkb.reset();
+    CL.resetTouch && CL.resetTouch();
+    closeTools();
     CL[mode].enter();
     if (location.hash !== '#' + mode) {
       try { history.replaceState(null, '', '#' + mode); } catch (e) { /* sandboxed frame */ }
     }
-    live();
+    live(true);
   }
 
   function labels() {
@@ -4275,9 +5359,11 @@ CL.layout = (() => {
   }
 
   function feed(key, mod = {}) {
+    if (!mode) return;
     CL[mode].key(key, mod);
     live();
   }
+  CL.feed = feed;
 
   function onKeyDown(e) {
     if (e.isComposing || e.keyCode === 229) return;
@@ -4291,47 +5377,221 @@ CL.layout = (() => {
     if (mod && e.key !== 'Backspace') return;
     const k = e.key;
     if (k.length !== 1 && !['Backspace', 'Enter', 'Tab', 'Escape'].includes(k)) return;
+    if (k === 'Escape' && $('#nav').classList.contains('tools-open')) {
+      e.preventDefault();
+      closeTools();
+      return;
+    }
+    // When hidden touch textarea (#trap) is focused, let #trap's input event handle text, Backspace & Enter
+    // so iOS Safari and Android IME keyboards never double-fire or get blocked by keydown.preventDefault().
+    if (active === $('#trap') && k !== 'Tab' && k !== 'Escape' && !(mod && k === 'Backspace')) return;
     e.preventDefault();
     if (e.repeat && k !== 'Backspace') return;
     if (active && active.tagName === 'BUTTON') active.blur();
+    if (k === 'Escape') CL.resetTouch && CL.resetTouch();
     feed(k, { ctrl: mod });
   }
 
-  /* Touch keyboards often send no usable keydown, so diff a hidden textarea instead */
+  /* Viewport & soft-keyboard sync for iOS Safari / Android Chrome / Desktop */
+  const coarseMQ = window.matchMedia ? window.matchMedia('(pointer: coarse)') : { matches: false };
+  const isTouchLike = () => coarseMQ.matches || innerWidth <= 768 || (performance.now() - lastTouch < 1500);
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  let lastOrient = innerWidth > innerHeight;
+  let maxViewportH = window.visualViewport ? window.visualViewport.height : innerHeight;
+  let wasCompact = innerWidth <= 768;
+
+  function syncViewport() {
+    const app = $('#app'), trap = $('#trap');
+    const vv = window.visualViewport;
+    const vvH = Math.round(vv ? vv.height : innerHeight);
+    const orient = innerWidth > innerHeight;
+    if (orient !== lastOrient) {
+      lastOrient = orient;
+      maxViewportH = vvH;
+    } else if (vvH > maxViewportH) {
+      maxViewportH = vvH;
+    }
+
+    const touch = isTouchLike();
+    if (touch && !isAndroid) {
+      document.documentElement.style.setProperty('--vvh', vvH + 'px');
+      if (vv && vv.offsetTop > 0) window.scrollTo(0, 0);
+    } else {
+      document.documentElement.style.removeProperty('--vvh');
+    }
+
+    const focused = document.activeElement === trap;
+    const isMobileViewport = coarseMQ.matches || innerWidth <= 768;
+    const kbdOpen = isMobileViewport && focused && (innerHeight - vvH > 120 || maxViewportH - vvH > 140);
+    app.dataset.sysKbd = isMobileViewport && focused ? '1' : '0';
+    app.dataset.kbdOpen = kbdOpen ? '1' : '0';
+
+    const mbType = $('#mbType');
+    if (mbType) {
+      mbType.textContent = kbdOpen ? 'Hide Sys' : focused ? 'Sys Active' : 'Sys Kbd';
+      mbType.classList.toggle('on', kbdOpen || focused);
+    }
+
+    const compact = innerWidth <= 768;
+    if (compact !== wasCompact) {
+      wasCompact = compact;
+      if (!compact) closeTools();
+      CL.layout.apply();
+    }
+  }
+
+  /* Touch & IME input via hidden textarea (#trap) using a zero-width sentinel */
   function touchInput() {
     const trap = $('#trap');
-    let before = '  ';
-    const clear = () => { trap.value = before = '  '; };
-    clear();
+    const SENTINEL = '\u200b';
+    const clean = s => s.replace(/\u200b/g, '');
+    const NON_TYPING = 'button, input, a, label, select, #acadSide, #try, #results, .toolbar, .ide-tabs, .langbar';
+    let prev = '', composing = false;
+
+    const pinEnd = () => {
+      try {
+        const end = trap.value.length;
+        trap.setSelectionRange(end, end);
+      } catch (e) { /* unsupported */ }
+    };
+    const resetTrap = () => {
+      trap.value = SENTINEL;
+      prev = '';
+      if (document.activeElement === trap) pinEnd();
+    };
+    resetTrap();
+
+    CL.resetTouch = resetTrap;
+    CL.focusTouch = () => {
+      if (!trap.value) trap.value = SENTINEL;
+      trap.focus({ preventScroll: true });
+      pinEnd();
+      syncViewport();
+    };
+
+    document.addEventListener('touchstart', () => { lastTouch = performance.now(); }, { passive: true, capture: true });
+
+    trap.addEventListener('focus', () => {
+      if (!trap.value) trap.value = SENTINEL;
+      if (!isAndroid) pinEnd();
+      syncViewport();
+    });
+    trap.addEventListener('blur', () => {
+      composing = false;
+      resetTrap();
+      syncViewport();
+    });
+    trap.addEventListener('compositionstart', () => { composing = true; });
+    trap.addEventListener('compositionend', () => {
+      composing = false;
+      if (/[\s\n]$/.test(prev) || prev.length > 40 || (prev.length === 0 && !trap.value.includes(SENTINEL))) {
+        resetTrap();
+      }
+    });
+    trap.addEventListener('beforeinput', e => {
+      if (e.inputType === 'deleteContentBackward' && trap.selectionStart === 0 && trap.selectionEnd === 0) {
+        e.preventDefault();
+        feed('Backspace');
+        resetTrap();
+      }
+    });
     trap.addEventListener('input', () => {
       const now = trap.value;
+      const cur = clean(now);
+      if (now === '' && prev === '') {
+        feed('Backspace');
+        resetTrap();
+        return;
+      }
       let same = 0;
-      while (same < now.length && same < before.length && now[same] === before[same]) same++;
-      for (let i = same; i < before.length; i++) feed('Backspace');
-      for (const c of now.slice(same)) feed(c === '\n' ? 'Enter' : c);
-      before = now;
-      if (now.length > 40 || now.length < 2) clear();
+      while (same < cur.length && same < prev.length && cur[same] === prev[same]) same++;
+      for (let i = same; i < prev.length; i++) feed('Backspace');
+      for (const c of cur.slice(same)) feed(c === '\n' ? 'Enter' : c);
+      prev = cur;
+      if (!composing && ((cur.length === 0 && !now.includes(SENTINEL)) || /[\s\n]$/.test(cur) || cur.length > 40)) {
+        resetTrap();
+      }
     });
-    $('#arena').addEventListener('pointerup', e => {
-      if (e.pointerType === 'touch' && !e.target.closest('button, input')) trap.focus({ preventScroll: true });
+
+    // Tap arena to open mobile keyboard without firing during scroll swipes or blurring #trap on synthetic mousedown
+    let down = null;
+    $('#arena').addEventListener('pointerdown', e => {
+      down = { x: e.clientX, y: e.clientY };
+    }, { passive: true });
+    $('#arena').addEventListener('mousedown', e => {
+      if (document.activeElement === trap && !e.target.closest(NON_TYPING)) e.preventDefault();
     });
+    $('#arena').addEventListener('click', e => {
+      const moved = down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 12;
+      down = null;
+      if (moved) return;
+      if (e.target.closest(NON_TYPING)) return;
+      if (isTouchLike() && $('#app').dataset.mkb !== '1') CL.focusTouch();
+    });
+
+    // Mobile quick-action bar: #mbType is a pure native <label for="trap"> for reliable Android & iOS keyboard opening
+    const mbType = $('#mbType');
+    if (mbType) {
+      let wasOpen = false;
+      mbType.addEventListener('pointerdown', () => {
+        wasOpen = $('#app').dataset.kbdOpen === '1';
+      }, { passive: true });
+      mbType.addEventListener('click', e => {
+        if (wasOpen) {
+          e.preventDefault();
+          trap.blur();
+          syncViewport();
+        } else if (!trap.value) {
+          trap.value = SENTINEL;
+        }
+      });
+    }
+    const keepFocusBtn = (el, action) => {
+      if (!el) return;
+      let wasFocused = false;
+      el.addEventListener('pointerdown', () => { wasFocused = document.activeElement === trap; }, { passive: true });
+      el.addEventListener('click', () => {
+        const forceFocus = action();
+        if (forceFocus || wasFocused) CL.focusTouch();
+      });
+    };
+    keepFocusBtn($('#mbRestart'), () => { resetTrap(); feed('Escape'); return false; });
+    keepFocusBtn($('#mbTab'), () => { feed('Tab'); return false; });
+    keepFocusBtn($('#mbPause'), () => CL.rain.togglePause() === 'playing' && isTouchLike() && $('#app').dataset.mkb !== '1');
+    const mbKb = $('#mbKb');
+    if (mbKb) mbKb.onclick = () => CL.layout.toggleMkb();
   }
 
   function focusState() {
-    $('#focusHint').hidden = document.hasFocus();
+    $('#focusHint').hidden = isTouchLike() || document.hasFocus();
   }
 
   function init() {
     CL.kb.mount($('#keyboard'));
+    CL.mkb && CL.mkb.mount($('#mKeyboard'));
     labels();
     CL.layout.apply();
+    syncViewport();
     sizeKeyboard();
     MODES.forEach(m => CL[m].init());
+    CL.offline && CL.offline.init();
 
     $('#modes').onclick = e => {
       const b = e.target.closest('button');
       if (b) go(b.dataset.mode);
     };
+    const btnMenu = $('#btnMenu');
+    if (btnMenu) {
+      btnMenu.onclick = () => {
+        const nav = $('#nav');
+        const open = nav.classList.toggle('tools-open');
+        btnMenu.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+    }
+    const btnKbToggle = $('#btnKbToggle');
+    if (btnKbToggle) btnKbToggle.onclick = () => { CL.layout.toggleKb(); closeTools(); };
+    $('#btnLayout').addEventListener('click', closeTools, true);
+
     $('#btnTheme').onclick = () => {
       const keys = Object.keys(SKINS);
       CL.prefs.skin = keys[(keys.indexOf(CL.prefs.skin) + 1) % keys.length];
@@ -4353,29 +5613,55 @@ CL.layout = (() => {
       CL.savePrefs(); labels(); CL.kb.applyPrefs();
     };
     $('#btnHands').onclick = () => { CL.prefs.hands = !CL.prefs.hands; CL.savePrefs(); labels(); CL.kb.applyPrefs(); };
+    $('#focusHint').onclick = () => { window.focus(); focusState(); if (isTouchLike() && CL.focusTouch) CL.focusTouch(); };
 
-    // clicking a control must not steal the typing focus
-    // (only once the page has focus: cancelling the first click would keep an embedding frame unfocused)
+    // Close mobile tools sheet on outside tap
+    document.addEventListener('pointerdown', e => {
+      if ($('#nav').classList.contains('tools-open') && !e.target.closest('#navTools, #btnMenu')) closeTools();
+    });
+
+    // Desktop: clicking a control must not steal typing focus; never interfere with mobile touch/textarea focus
     document.addEventListener('mousedown', e => {
+      if (performance.now() - lastTouch < 1000) return;
+      if (e.target === $('#trap') || document.activeElement === $('#trap')) return;
       if (e.target.closest('button') && document.hasFocus()) e.preventDefault();
       window.focus();
     });
     document.addEventListener('click', e => {
       const b = e.target.closest('button');
-      if (b && e.detail > 0) b.blur();
+      if (b && e.detail > 0 && document.activeElement === b) b.blur();
       focusState();
     });
     document.addEventListener('keydown', onKeyDown);
     touchInput();
 
     let resizeFrame;
-    window.addEventListener('resize', () => {
+    const scheduleLayout = () => {
       cancelAnimationFrame(resizeFrame);
-      resizeFrame = requestAnimationFrame(() => { sizeKeyboard(); CL[mode].resize(); });
-    });
+      resizeFrame = requestAnimationFrame(() => {
+        syncViewport();
+        sizeKeyboard();
+        if (mode) CL[mode].resize();
+      });
+    };
+    window.addEventListener('resize', scheduleLayout);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', scheduleLayout);
+      window.visualViewport.addEventListener('scroll', () => {
+        if (isTouchLike() && !isAndroid && window.visualViewport.offsetTop > 0) window.scrollTo(0, 0);
+      });
+    }
+    if (window.ResizeObserver) {
+      new ResizeObserver(scheduleLayout).observe($('#app'));
+    }
+
     window.addEventListener('focus', focusState);
     window.addEventListener('blur', () => { CL.rain.pause(); focusState(); });
-    document.addEventListener('visibilitychange', () => { if (document.hidden) CL.rain.pause(); });
+    document.addEventListener('visibilitychange', () => {
+      document.body.classList.toggle('is-hidden', document.hidden);
+      if (document.hidden) CL.rain.pause();
+      else live(true);
+    });
     window.addEventListener('pagehide', () => CL.saveKeys());
     window.addEventListener('hashchange', () => go(location.hash.slice(1)));
     setInterval(live, 250);
@@ -4384,7 +5670,10 @@ CL.layout = (() => {
     window.focus();
     focusState();
     // web fonts change glyph widths, so re-measure the caret once they arrive
-    if (document.fonts) document.fonts.ready.then(() => CL[mode].resize());
+    if (document.fonts) {
+      document.fonts.ready.then(() => CL[mode].resize());
+      document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', () => CL[mode].resize());
+    }
   }
 
   init();

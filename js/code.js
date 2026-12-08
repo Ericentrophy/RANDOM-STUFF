@@ -812,26 +812,31 @@ fn group<'a>(words: &[&'a str]) -> BTreeMap<usize, Vec<&'a str>> {
     mapFrame = requestAnimationFrame(minimap);
   }
 
+  let colorCache = {}, colorSkin = '';
   function minimap() {
     const c = $('#minimap');
-    const w = c.clientWidth, h = c.clientHeight, dpr = (window.devicePixelRatio || 1) * (CL.prefs.zUi || 1);
+    const w = c.clientWidth, h = c.clientHeight;
     if (!w || !h) return;
-    c.width = w * dpr;
-    c.height = h * dpr;
+    const dpr = (window.devicePixelRatio || 1) * (innerWidth > 768 ? (CL.prefs.zUi || 1) : 1);
+    const tw = Math.round(w * dpr), th = Math.round(h * dpr);
+    if (c.width !== tw || c.height !== th) { c.width = tw; c.height = th; }
     const g = c.getContext('2d');
-    g.scale(dpr, dpr);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+    const skin = document.documentElement.dataset.skin || '';
+    if (skin !== colorSkin) { colorCache = {}; colorSkin = skin; }
     const row = Math.min(5, h / lines.length);
-    const colors = {};
     g.fillStyle = 'rgba(255,255,255,0.1)';
     g.fillRect(0, (pos >= text.length ? lines.length - 1 : lineOf[pos]) * row + 4, w, row);
     for (let i = 0; i < text.length; i++) {
       if (text[i] === ' ' || text[i] === '\n') continue;
       const key = cls[i];
-      if (!colors[key]) colors[key] = getComputedStyle(spans[i]).color;
-      g.fillStyle = status[i] === 'no' ? '#ff6b6b' : colors[key];
+      if (!colorCache[key]) colorCache[key] = getComputedStyle(spans[i]).color;
+      g.fillStyle = status[i] === 'no' ? '#ff6b6b' : colorCache[key];
       g.globalAlpha = i < pos ? 1 : 0.35;
       g.fillRect(6 + colOf[i] * 1.2, lineOf[i] * row + 4, 1.1, Math.max(1, row * 0.6));
     }
+    g.globalAlpha = 1;
   }
 
   const elapsed = () => started ? (performance.now() - started) / 1000 : 0;

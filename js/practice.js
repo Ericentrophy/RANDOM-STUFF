@@ -198,6 +198,7 @@ CL.classic = (() => {
       tip.style.left = CL.clamp(x(s.t) / W * r.width - 80, 4, Math.max(4, r.width - tip.offsetWidth)) + 'px';
       tip.style.top = '30px';
     };
+    svg.onpointerdown = svg.onpointermove;
     svg.onpointerleave = () => { tip.hidden = true; cross.setAttribute('visibility', 'hidden'); };
 
     const table = CL.el('div', 'tablewrap');

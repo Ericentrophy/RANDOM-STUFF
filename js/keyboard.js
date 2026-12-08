@@ -136,6 +136,7 @@ CL.kb = (() => {
       hint.append('Next ', CL.el('b', '', name), ` · ${FINGERS[k.finger]}${shiftNote}`);
     }
     if (!animating) { animating = true; requestAnimationFrame(animate); }
+    CL.mkb && CL.mkb.setNext(ch);
   }
 
   function point(i, [x, y], zone) {
@@ -148,6 +149,7 @@ CL.kb = (() => {
 
   const timers = {};
   function flash(ch, ok) {
+    CL.mkb && CL.mkb.flash(ch, ok);
     const hit = lookup(ch);
     if (!hit) return;
     const k = keyEls[hit[0]];
@@ -180,6 +182,7 @@ CL.kb = (() => {
     root.classList.toggle('heat', CL.prefs.heat);
     root.dataset.ks = CL.prefs.kstyle;
     CL.$('.hands', root).style.display = CL.prefs.hands ? '' : 'none';
+    CL.mkb && CL.mkb.applyPrefs();
   }
 
   /* Record one typed character against the expected one: stats, flash, sound */
@@ -191,9 +194,12 @@ CL.kb = (() => {
   }
 
   function origin(ch) {
+    const mo = CL.mkb && CL.mkb.origin(ch);
+    if (mo) return mo;
     const h = lookup(ch);
     if (!h || !keyEls[h[0]]) return null;
     const r = keyEls[h[0]].getBoundingClientRect();
+    if (!r.width || !r.height) return null;
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   }
 

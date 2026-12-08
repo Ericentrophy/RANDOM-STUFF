@@ -137,7 +137,8 @@ CL.acad = (() => {
 
   function layout() {
     const ide = $('#ide');
-    const tree = P.atree === undefined ? innerWidth > 900 : P.atree, out = P.atry !== false;
+    const tree = P.atree === undefined ? innerWidth > 900 : P.atree;
+    const out = P.atry === undefined ? innerWidth > 760 : P.atry !== false;
     ide.dataset.tree = tree ? 1 : 0;
     ide.dataset.try = out ? 1 : 0;
     $('#btnTree').textContent = `Explorer: ${tree ? 'on' : 'off'}`;
@@ -195,6 +196,10 @@ CL.acad = (() => {
     CL.store.set('syms', syms);
     CL.saveKeys();
     showOut(c);
+    if (innerWidth <= 760 && P.atry === undefined) {
+      $('#ide').dataset.try = 1;
+      $('#btnTry').textContent = 'Output: on';
+    }
     tree();
     if (rank() !== was) CL.toast(`RANK UP // ${rank()}`);
     const tag = fresh ? `[✓] CLEARED${big ? ' · ' + DIFF[c.d] + ' BADGE' : ''} · +${gain} XP` : w > before ? 'new best' : `best ${before}`;
@@ -216,7 +221,9 @@ CL.acad = (() => {
     CL.code.reload();
   };
   $('#btnTree').onclick = () => { P.atree = !(P.atree === undefined ? innerWidth > 900 : P.atree); CL.savePrefs(); layout(); };
-  $('#btnTry').onclick = () => { P.atry = P.atry === false; CL.savePrefs(); layout(); };
+  $('#btnTry').onclick = () => { const curOut = P.atry === undefined ? innerWidth > 760 : P.atry !== false; P.atry = !curOut; CL.savePrefs(); layout(); };
+  const backdrop = $('#acadBackdrop');
+  if (backdrop) backdrop.onclick = () => { P.atree = false; CL.savePrefs(); layout(); };
   const find = $('#acadFind');
   find.oninput = tree;
   find.onkeydown = e => {

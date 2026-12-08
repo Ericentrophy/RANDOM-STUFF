@@ -2,20 +2,34 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#090A0F">
+<meta name="description" content="Caretline Typing Lab — offline-ready typing trainer optimized for PC and mobile.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Caretline">
 <title>Caretline Typing Lab</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@500;600;700&display=swap">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 <div id="app">
   <header id="nav">
-    <div class="brand"><span class="brand-caret"></span>caretline</div>
+    <div class="brand-wrap">
+      <div class="brand"><span class="brand-caret"></span>caretline</div>
+      <span class="net-badge" id="netBadge" hidden></span>
+    </div>
     <nav class="seg" id="modes" aria-label="Mode">
-      <button data-mode="classic">Classic Test</button>
-      <button data-mode="adaptive">Adaptive Practice</button>
-      <button data-mode="code">Code Typer</button>
-      <button data-mode="rain">Word Rain</button>
+      <button data-mode="classic">Classic<span class="m-sub"> Test</span></button>
+      <button data-mode="adaptive">Adaptive<span class="m-sub"> Practice</span></button>
+      <button data-mode="code">Code<span class="m-sub"> Typer</span></button>
+      <button data-mode="rain"><span class="m-sub">Word </span>Rain</button>
     </nav>
     <dl class="live">
       <div><dt>wpm</dt><dd id="lvWpm">0</dd></div>
@@ -24,7 +38,10 @@
       <div><dt>combo</dt><dd id="lvCombo">0</dd></div>
     </dl>
     <div class="heat" title="Heat gauge: 1x, 2x at 10, 4x at 30, OVERDRIVE at 60 clean keys"><span id="heatLbl">1x</span><div><i id="heatFill"></i></div></div>
-    <div class="tools">
+    <button class="chip" id="btnMenu" aria-expanded="false" aria-controls="navTools">Tools</button>
+    <div class="tools" id="navTools">
+      <button class="chip" id="btnInstall" hidden>Install</button>
+      <button class="chip" id="btnKbToggle">Keyboard</button>
       <button class="chip" id="btnEdit">Drag &amp; size</button>
       <button class="chip" id="btnLayout">Layout</button>
       <button class="chip" id="btnTheme"></button>
@@ -43,7 +60,7 @@
       <div class="stage" id="classicStage">
         <div class="progress" id="classicProgress"></div>
         <div class="typebox" id="classicBox"></div>
-        <p class="hint"><kbd>Tab</kbd> or <kbd>Esc</kbd> restarts</p>
+        <p class="hint"><span class="hint-pc"><kbd>Tab</kbd> or <kbd>Esc</kbd> restarts</span><span class="hint-touch">Tap the keys below to type</span></p>
       </div>
       <div class="results" id="results" hidden></div>
     </section>
@@ -76,6 +93,7 @@
         <div class="langbar" id="langBar" aria-label="Language"></div>
         <div class="ide-main">
           <aside id="acadSide"><div id="acadTotal"></div><input id="acadFind" type="search" placeholder="FILTER // search topics" autocomplete="off" spellcheck="false" aria-label="Filter syllabus"><div id="acadTree"></div></aside>
+          <div id="acadBackdrop" aria-hidden="true"></div>
           <div class="activity" aria-hidden="true">
             <svg viewBox="0 0 24 24" class="on"><path d="M7 3h8l4 4v11H7z M5 7v14h10"/></svg>
             <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>
@@ -111,6 +129,7 @@
         <span>combo <b id="rCombo">0</b> <em id="rMult">×1</em></span>
         <span>shields <b id="rLives"></b></span>
         <div class="seg small" id="rainSet"><button data-v="words">words</button><button data-v="code">code tokens</button></div>
+        <button class="chip" id="btnRainPause" hidden>Pause</button>
       </div>
       <div class="rain-field" id="rainField">
         <canvas id="rainCanvas"></canvas>
@@ -118,6 +137,16 @@
       </div>
     </section>
   </main>
+
+  <div id="mobileBar" aria-label="Touch typing controls">
+    <button class="mb-btn" id="mbRestart" type="button">↻ Restart</button>
+    <button class="mb-btn mb-code" id="mbTab" type="button">⇥ Tab</button>
+    <button class="mb-btn mb-rain" id="mbPause" type="button">⏸ Pause</button>
+    <label class="mb-btn" id="mbType" for="trap">Sys Kbd</label>
+    <button class="mb-btn mb-pri" id="mbKb" type="button">Hide Kbd</button>
+  </div>
+
+  <div id="mKeyboard" aria-label="On-screen touch keyboard"></div>
 
   <footer id="board">
     <div class="board-bar">
@@ -127,19 +156,20 @@
       <button class="chip" id="btnHeat"></button>
       <button class="chip" id="btnHands"></button>
     </div>
-    <div id="keyboard"></div>
+    <div id="keyboard" aria-hidden="true"></div>
   </footer>
 </div>
 <button id="focusHint" hidden>Click here to start typing</button>
 <div id="toast" role="status" hidden></div>
 <div id="editLayer" hidden><div id="editBar"><span>Drag a tab to move · drag a corner to resize or zoom · double-click a tab to reset it · Esc to finish</span><button class="chip" id="editReset">Reset all</button><button class="chip" id="editDone">Done</button></div></div>
 <div id="layoutPanel" hidden><h3>LAYOUT // ZOOM &amp; PLACEMENT</h3></div>
-<textarea id="trap" aria-label="Typing input" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+<textarea id="trap" rows="1" aria-label="Typing input" inputmode="text" enterkeyhint="enter" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" data-gramm="false" data-lt-active="false"></textarea>
 
 <script src="js/core.js"></script>
 <script src="js/logos.js"></script>
 <script src="js/lang.js"></script>
 <script src="js/keyboard.js"></script>
+<script src="js/mkeyboard.js"></script>
 <script src="js/fx.js"></script>
 <script src="js/typer.js"></script>
 <script src="js/practice.js"></script>
@@ -149,6 +179,7 @@
 <script src="js/academy.js"></script>
 <script src="js/rain.js"></script>
 <script src="js/layout.js"></script>
+<script src="js/offline.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

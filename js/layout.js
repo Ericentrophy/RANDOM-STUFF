@@ -1,20 +1,59 @@
 /* Layout panel: zoom and placement for the whole app. Everything is a saved preference; nothing gates anything. */
 CL.layout = (() => {
   const $ = CL.$, P = CL.prefs, root = document.documentElement;
-  const KEYS = ['zUi', 'zText', 'zKb', 'kbPos', 'kbAlign', 'treeSide', 'tryPos', 'treeW', 'tryW', 'tryH', 'pos', 'caret'];
+  const KEYS = ['zUi', 'zText', 'zKb', 'kbShow', 'mkbShow', 'kbPos', 'kbAlign', 'treeSide', 'tryPos', 'treeW', 'tryW', 'tryH', 'pos', 'caret'];
   const get = (k, d) => P[k] === undefined ? d : P[k];
+  const isCompact = () => innerWidth <= 768;
+  const kbShown = () => {
+    const v = get('kbShow', 'auto');
+    return v === 'auto' ? !isCompact() : v === 'show';
+  };
+  const mkbShown = () => P.mkbShow !== false;
   let frame;
 
+  function syncKbButtons() {
+    const shown = kbShown();
+    const btn = $('#btnKbToggle');
+    if (btn) {
+      btn.textContent = `Keyboard: ${shown ? 'on' : 'off'}`;
+      btn.classList.toggle('off', !shown);
+    }
+    const mShown = mkbShown();
+    const mb = $('#mbKb');
+    if (mb) {
+      mb.textContent = mShown ? 'Hide Kbd' : 'App Kbd';
+      mb.classList.toggle('mb-pri', !mShown);
+      mb.classList.toggle('on', mShown);
+    }
+  }
+
+  function toggleKb() {
+    P.kbShow = kbShown() ? 'hide' : 'show';
+    CL.savePrefs();
+    refresh.forEach(f => f());
+    apply();
+  }
+
+  function toggleMkb() {
+    P.mkbShow = !mkbShown();
+    if (P.mkbShow && document.activeElement === $('#trap')) $('#trap').blur();
+    CL.savePrefs();
+    apply();
+  }
+
   function apply() {
-    const app = $('#app'), ide = $('#ide'), z = get('zUi', 1);
+    const app = $('#app'), ide = $('#ide'), z = isCompact() ? 1 : get('zUi', 1);
     app.style.zoom = z === 1 ? '' : z;
     root.style.setProperty('--tz', get('zText', 1));
+    app.dataset.kbShow = kbShown() ? '1' : '0';
+    app.dataset.mkb = mkbShown() ? '1' : '0';
     app.dataset.kb = get('kbPos', 'bottom');
     app.dataset.ka = get('kbAlign', 'center');
     app.dataset.cm = get('caret', 'smooth');
     ide.dataset.ts = get('treeSide', 'left');
     ide.dataset.tp = get('tryPos', 'right');
     ['treeW', 'tryW', 'tryH'].forEach(k => P[k] === undefined ? root.style.removeProperty('--' + k) : root.style.setProperty('--' + k, P[k] + 'px'));
+    syncKbButtons();
     place();
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => CL.relayout && CL.relayout());
@@ -56,6 +95,7 @@ CL.layout = (() => {
   slider('Interface', 'zUi', 0.7, 1.5);
   slider('Typing text', 'zText', 0.7, 2);
   slider('Keyboard', 'zKb', 0.5, 1.4);
+  seg('Keyboard', 'kbShow', 'auto', [['auto', 'Auto'], ['show', 'Show'], ['hide', 'Hide']]);
   seg('Keyboard at', 'kbPos', 'bottom', [['bottom', 'Bottom'], ['top', 'Top']]);
   seg('Keyboard align', 'kbAlign', 'center', [['left', 'Left'], ['center', 'Center'], ['right', 'Right']]);
   seg('Explorer', 'treeSide', 'left', [['left', 'Left'], ['right', 'Right']]);
@@ -64,7 +104,38 @@ CL.layout = (() => {
   const reset = CL.el('button', 'chip', 'Reset layout');
   function resetAll() { KEYS.forEach(k => delete P[k]); CL.savePrefs(); refresh.forEach(f => f()); apply(); }
   reset.onclick = resetAll;
-  panel.append(CL.el('p', 'lp-note', 'Use Drag & size in the top bar to move and resize panels freely. Drag the edge of the explorer or output pane to resize it.'), reset);
+
+  const expBtn = CL.el('button', 'chip', 'Export backup');
+  expBtn.onclick = () => CL.offline && CL.offline.exportData();
+  const impInput = CL.el('input');
+  impInput.type = 'file';
+  impInput.accept = '.json,application/json';
+  impInput.hidden = true;
+  impInput.onchange = () => {
+    if (impInput.files && impInput.files[0] && CL.offline) CL.offline.importData(impInput.files[0]);
+    impInput.value = '';
+  };
+  const impBtn = CL.el('button', 'chip', 'Import backup');
+  impBtn.onclick = () => impInput.click();
+
+  const actions = CL.el('div', 'lp-actions');
+  actions.append(reset, expBtn, impBtn, impInput);
+  if (!window.__CL_STANDALONE__ && location.protocol !== 'file:') {
+    const dl = CL.el('a', 'chip', 'Download offline HTML');
+    dl.href = 'dist/typing-trainer.html';
+    dl.download = 'caretline-typing-lab-offline.html';
+    dl.style.textDecoration = 'none';
+    actions.append(dl);
+  }
+  panel.append(
+    CL.el('p', 'lp-note', 'On PC, use Drag & size in the top bar to move panels freely. Progress saves locally for offline use and can be exported to transfer between PC and mobile.'),
+    CL.el('div', 'lp-sep'),
+    actions
+  );
+  const isIOS = (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && !window.navigator.standalone;
+  if (isIOS) {
+    panel.appendChild(CL.el('p', 'lp-ios', 'Offline app on iOS: tap Share → Add to Home Screen for fullscreen offline launch.'));
+  }
 
   const open = () => { panel.hidden = false; refresh.forEach(f => f()); };
   const close = () => { panel.hidden = true; const a = document.activeElement; if (a && panel.contains(a)) a.blur(); };
@@ -123,8 +194,9 @@ CL.layout = (() => {
   ];
   const pos = () => P.pos || (P.pos = {});
   function place() {
+    const compact = isCompact();
     PANELS.forEach(p => {
-      const el = $(p.sel), v = (P.pos || {})[p.id] || [];
+      const el = $(p.sel), v = compact ? [] : ((P.pos || {})[p.id] || []);
       const s = v[4] || 1;
       el.style.transform = (v[0] || v[1] ? `translate(${v[0] || 0}px, ${v[1] || 0}px)` : '') + (s !== 1 ? ` scale(${s})` : '');
       el.style.transformOrigin = s !== 1 ? '0 0' : '';
@@ -193,5 +265,5 @@ CL.layout = (() => {
   $('#editDone').onclick = () => edit(false);
   $('#editReset').onclick = resetAll;
 
-  return { apply };
+  return { apply, kbShown, toggleKb, mkbShown, toggleMkb };
 })();
